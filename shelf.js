@@ -56,6 +56,18 @@
     if (window.sfx) window.sfx('move');
   });
 
+  // screenshots open larger on top of the page; without this script they are plain links to the image
+  const viewer = document.createElement('dialog'), shot = document.createElement('img'), close = document.createElement('button');
+  viewer.className = 'viewer'; viewer.setAttribute('aria-label', 'Screenshot');
+  close.type = 'button'; close.className = 'key'; close.textContent = 'Close';
+  viewer.append(shot, close); document.body.append(viewer);
+  viewer.addEventListener('click', () => viewer.close());
+  details.addEventListener('click', e => {
+    const a = e.target.closest('.still');
+    if (!a || !viewer.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); shot.src = a.href; shot.alt = a.firstElementChild.alt; viewer.showModal();
+  });
+
   // links to a project from elsewhere on the page, such as "Used in" in the skills inventory
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'), i = a ? ids.indexOf(a.hash.slice(1)) : -1;

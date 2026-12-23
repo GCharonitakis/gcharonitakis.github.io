@@ -124,15 +124,6 @@
   }
   @media (max-width:360px){ .nav-inner{ gap:10px; padding:10px 12px; } .nav-links{ gap:6px; font-size:10.5px; letter-spacing:0; } }
 
-  /* ---------- corner frame (signature element) ---------- */
-  .frame{ position:relative; }
-  .corner{ position:absolute; width:16px; height:16px; opacity:0; transition:opacity .25s ease; }
-  .frame.in .corner{ opacity:1; }
-  .corner--tl{ top:-1px; left:-1px; border-top:2px solid var(--accent); border-left:2px solid var(--accent); }
-  .corner--tr{ top:-1px; right:-1px; border-top:2px solid var(--accent); border-right:2px solid var(--accent); }
-  .corner--bl{ bottom:-1px; left:-1px; border-bottom:2px solid var(--accent); border-left:2px solid var(--accent); }
-  .corner--br{ bottom:-1px; right:-1px; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent); }
-
   /* ---------- Hero ---------- */
   .hero{ padding:24px 0 0; }
   @media (max-width:640px){ .hero{ padding-top:16px; } }
@@ -177,17 +168,6 @@
   .yt-facade:hover .yt-play::before, .yt-facade:focus-visible .yt-play::before{ border-left-color:var(--bg-deep); }
   .yt-facade:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
 
-  /* ---------- Project details ---------- */
-  .sheet-head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 20px; padding:20px 24px 14px; border-bottom:1px solid var(--line-soft); }
-  .sheet-title{ margin:0; font-size:19px; font-weight:700; color:var(--ink); }
-  .sheet-meta{ font-family:var(--ui); font-size:12px; color:var(--ink-faint); letter-spacing:0.02em; }
-  .sheet-body{ padding:22px 24px 26px; }
-  .sheet-desc{ font-size:14.5px; line-height:1.6; color:var(--ink); opacity:0.92; margin:0 0 16px; }
-  .sheet-notes{ list-style:none; margin:18px 0 20px; padding:0; display:grid; gap:9px; }
-  .sheet-notes li{ font-size:14px; line-height:1.55; padding-left:18px; position:relative; color:var(--ink); opacity:0.92; }
-  .sheet-notes li::before{ content:"—"; position:absolute; left:0; color:var(--accent); }
-  .sheet-link{ font-family:var(--ui); font-size:12.5px; }
-
   /* ---------- Client feedback ---------- */
   .section-note{ margin:-18px 0 24px; font-family:var(--ui); font-size:12px; color:var(--ink-faint); }
   /* masonry via CSS columns: cards keep their natural height, flowing down each column in source order */
@@ -202,13 +182,6 @@
   }
   .quote p{ margin:0 0 14px; font-size:14px; line-height:1.65; color:var(--ink); font-style:italic; }
   .quote cite{ display:block; font-style:normal; font-family:var(--ui); font-size:11.5px; color:var(--ink-faint); }
-
-  .badge{
-    display:inline-block; vertical-align:middle; margin-left:8px;
-    font-family:var(--ui); font-size:10px; letter-spacing:0.1em;
-    text-transform:uppercase; padding:3px 8px; color:var(--accent);
-    border:1px solid var(--accent); background:var(--accent-soft);
-  }
 
   /* ---------- Skills spec table ---------- */
   .spectable{ border:1px solid var(--line); background:var(--panel); box-shadow:var(--shadow); }
@@ -236,7 +209,6 @@
   .js .reveal.in{ opacity:1; transform:none; }
   @media (prefers-reduced-motion: reduce){
     .js .reveal{ opacity:1; transform:none; transition:none; }
-    .corner{ opacity:1; transition:none; }
     html.loaded{ scroll-behavior:auto; }
   }
   /* ===== PS1/PS2 console theme ===== */
@@ -287,10 +259,9 @@
   .divider .label{ font-family:var(--wide); font-size:19px; letter-spacing:0; text-transform:none; color:var(--ink); }
   .divider .tick{ display:none; } .divider .rule{ height:2px; background:linear-gradient(#000 50%, #4C5158 50%); } .divider .tick + .rule{ display:none; } .divider .label{ order:-1; }
   .quote, .spectable{ border:0; box-shadow:var(--bevel); }
-  .sheet-title{ font-family:var(--wide); font-weight:400; }
-  .sheet-meta, .sheet-specs, .chip, .quote cite, .section-note, .sheet-link, .foot-row, .foot-brand{ font-size:14.5px; letter-spacing:0; }
+  .chip, .quote cite, .section-note, .foot-row, .foot-brand{ font-size:14.5px; letter-spacing:0; }
   .spec-key{ font-size:15px; font-weight:600; letter-spacing:0; text-transform:none; }
-  .sheet-desc, .sheet-notes li, .quote p{ font-size:16px; } .quote p{ font-style:normal; }
+  .quote p{ font-size:16px; } .quote p{ font-style:normal; }
   .chip{ border:0; background:#3A3E44; box-shadow:inset 1px 1px 0 rgba(255,255,255,0.18), inset -1px -1px 0 rgba(0,0,0,0.4); }
   .yt-play{ border-radius:0; border:0; background:#B9BCB9; box-shadow:inset 2px 2px 0 #E9EBE8, inset -2px -2px 0 #6E7274; } .yt-play::before{ border-left-color:#17181B; }
   .btn{ font-size:16px; font-weight:600; letter-spacing:0; border:0; } .btn--primary{ color:#17181B; box-shadow:inset 2px 2px 0 #FFF0A0, inset -2px -2px 0 #A38717; }
@@ -345,21 +316,53 @@
   .case[aria-selected="true"] .front{ border-color:var(--accent); }
   .case[aria-selected="true"] .case-name{ border-color:var(--accent); background:var(--accent-soft); }
 
-  .sheet{ display:flex; flex-direction:column; margin-top:28px; background:var(--panel); box-shadow:var(--bevel); }
-  .sheet-specs{ order:3; margin:auto 2px 2px; display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:2px; background:#0C0D10; }
-  .spec{ padding:12px 16px; background:var(--panel-soft); font-size:13px; color:var(--ink-soft); } .spec b{ display:block; margin-top:2px; font-size:15.5px; font-weight:600; color:var(--ink); }
-  .stills{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; } .stills img{ display:block; width:100%; height:auto; } .stills img:first-child{ grid-column:1 / -1; }
-  .badge{ font-size:13px; letter-spacing:0; text-transform:none; }
-  /* with shelf.js: one project at a time. On wide screens the five share one grid cell, so the panel is always as tall
-     as the longest and nothing below it moves */
-  .details.tabs{ display:grid; } .details.tabs .sheet{ grid-area:1 / 1; min-width:0; visibility:hidden; }
-  .details.tabs .sheet.on{ visibility:visible; } .details.tabs .sheet.fresh{ animation:appear .15s ease-out; }
+  /* ---------- project details: the back of a jewel case, a printed inlay with a spine folded up on each side ---------- */
+  .sheet{ --tint:#23262C; --pop:var(--accent); position:relative; display:flex; margin-top:28px; padding:9px; background:linear-gradient(135deg, #5B6069, #24272C 22%, #1A1C20 70%, #4A4F57); box-shadow:var(--bevel), 0 18px 34px rgba(0,0,0,0.5); }
+  .sheet::after{ content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg, rgba(255,255,255,0.10) 0 9%, rgba(255,255,255,0.025) 9.2% 24%, transparent 24.2%); }
+  #expansion-beyond{ --screen:1fr; --tint:#2B1E33; --pop:#F2A9C8; --art:url(expansion-1.jpg); } #mercs-inc{ --tint:#30150F; --pop:#FF7A66; --art:url(mercs-1.jpg); }
+  #destinys-divide{ --screen:1.9fr; --tint:#301319; --pop:#F0C685; --art:url(destiny-2.jpg); } #dispozone{ --screen:1.6fr; --tint:#14213F; --pop:#8FE36B; --art:url(dispozone-3.jpg); } #savage{ --screen:2.3fr; --tint:#0F2C35; --pop:#6FE3D6; --art:url(savage-2.jpg); }
+  .inlay-spine{ flex:0 0 38px; display:grid; place-items:center; writing-mode:vertical-rl; font:400 14px/1 var(--wide); white-space:nowrap; color:var(--pop); background:linear-gradient(90deg, rgba(255,255,255,0.1), transparent 30% 80%, rgba(0,0,0,0.5)), #0C0D10; }
+  .inlay-spine:first-child{ transform:rotate(180deg); }
+  .inlay{ flex:1; min-width:0; display:flex; flex-direction:column; gap:18px; padding:22px 26px 20px; border:solid #000; border-width:0 1px; background:var(--tint); }
+  /* only the open case loads its artwork */
+  .sheet.on .inlay{ background:linear-gradient(color-mix(in srgb, var(--tint) 72%, transparent), var(--tint) 62%), var(--art) top/cover no-repeat, var(--tint); }
+  .sheet-title{ margin:0; font:400 clamp(21px,3.4vw,36px)/1.2 var(--wide); letter-spacing:-0.02em; color:var(--pop); text-shadow:2px 2px 0 #000; overflow-wrap:break-word; }
+  .badge{ vertical-align:middle; margin-left:8px; padding:3px 8px; font:600 14px/1.3 var(--ui); letter-spacing:0; color:#17181B; background:var(--pop); text-shadow:none; }
+  .video-frame, .still{ border:3px solid #ECEDE7; box-shadow:0 4px 0 rgba(0,0,0,0.45); }
+  .still{ display:block; overflow:hidden; background:#0C0D10; cursor:zoom-in; } .still img{ display:block; width:100%; height:100%; aspect-ratio:16/9; object-fit:cover; }
+  .still:hover, .still:focus-visible{ border-color:var(--accent); }
+  .stills{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; } .stills--two{ grid-template-columns:repeat(2,minmax(0,1fr)); } .stills--two img{ aspect-ratio:2; }
+  .sheet-desc{ margin:0; font-size:18px; font-weight:600; line-height:1.45; }
+  .sheet-notes{ list-style:none; margin:14px 0 0; padding:0; display:grid; gap:8px; }
+  .sheet-notes li{ position:relative; padding-left:20px; font-size:16px; line-height:1.45; }
+  .sheet-notes li::before{ content:""; position:absolute; left:2px; top:8px; width:8px; height:8px; background:var(--pop); transform:rotate(45deg); }
+  .sheet-link{ display:inline-block; margin-top:14px; padding:4px 0; font-size:16px; font-weight:600; color:var(--pop); }
+  /* the small print: white boxes and a barcode numbered with the project's dates */
+  .inlay-foot{ margin-top:auto; display:flex; align-items:stretch; gap:14px; color:#17181B; }
+  .sheet-specs{ flex:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:3px; padding:3px; background:#0C0D10; }
+  .spec{ padding:9px 12px; font-size:13px; background:#ECEDE7; color:#4A4E54; } .spec b{ display:block; font-size:15.5px; line-height:1.3; font-weight:600; color:#17181B; }
+  .barcode{ flex:0 0 196px; display:flex; flex-direction:column; padding:8px 12px 5px; background:#ECEDE7; }
+  .barcode i{ flex:1; min-height:34px; background:repeating-linear-gradient(90deg, #17181B 0 2px, transparent 2px 3px, #17181B 3px 4px, transparent 4px 7px, #17181B 7px 10px, transparent 10px 12px, #17181B 12px 13px, transparent 13px 17px), repeating-linear-gradient(90deg, #17181B 0 1px, transparent 1px 11px); }
+  .sheet-meta{ margin-top:4px; font-size:14px; font-weight:600; line-height:1.3; text-align:center; white-space:nowrap; }
+  .viewer{ width:min(960px, calc(100vw - 32px)); max-width:none; padding:0; border:3px solid #ECEDE7; background:#0C0D10; overflow:hidden; } .viewer::backdrop{ background:rgba(8,9,11,0.88); }
+  .viewer img{ display:block; width:100%; height:auto; } .viewer .key{ position:absolute; top:10px; right:10px; }
+  /* with shelf.js: one project at a time, turned over as it is picked. On wide screens the five share one grid cell,
+     so the case is always as tall as the longest and nothing below it moves */
+  .details.tabs{ display:grid; perspective:2400px; } .details.tabs .sheet{ grid-area:1 / 1; min-width:0; visibility:hidden; }
+  .details.tabs .sheet.on{ visibility:visible; } .details.tabs .sheet.fresh{ animation:turn-over .35s steps(9) both; }
+  @keyframes turn-over{ from{ transform:rotateY(-90deg); } }
   .details.tabs .sheet:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
   @media (min-width:861px){
-    .sheet-body{ flex:1; display:grid; grid-template:auto auto 1fr / minmax(0,1.25fr) minmax(0,1fr); gap:0 28px; }
-    .sheet-body > *{ grid-column:2; } .sheet-body > .frame, .sheet-body > .stills{ grid-area:1 / 1 / 4 / 2; align-self:start; }
+    .inlay{ display:grid; grid-template:auto auto auto 1fr / minmax(0,var(--screen,1.2fr)) minmax(0,1fr); gap:18px 26px; }
+    .inlay > *{ grid-column:1 / -1; } .inlay > .video-frame, .inlay > .still{ grid-area:2 / 1; align-self:start; } .inlay > .blurb{ grid-area:2 / 2; }
+    .inlay-foot{ align-self:end; }
   }
   @media (max-width:860px){ .details.tabs .sheet:not(.on){ display:none; } .case{ font-size:14px; } }
+  @media (max-width:640px){
+    .details{ margin:0 -14px; } .sheet{ padding:6px; } .inlay{ padding:16px 14px; gap:16px; } .inlay-spine{ flex-basis:22px; font-size:10px; } .inlay-spine:last-child{ display:none; }
+    .stills{ gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)); } .stills:not(.stills--two) .still:first-child{ grid-column:1 / -1; } .stills--two img{ aspect-ratio:16/9; }
+    .inlay-foot{ flex-direction:column; } .sheet-specs{ grid-template-columns:repeat(2,minmax(0,1fr)); } .barcode{ flex-basis:auto; } .sheet-desc{ font-size:17px; }
+  }
   /* phones: swipe along the shelf, always with part of the next case showing */
   @media (max-width:640px){
     .shelf{ margin:0 -24px; padding:0 24px; overflow:auto hidden; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#59616B transparent; }
@@ -541,143 +544,167 @@
     <div class="details">
     <!-- Expansion Beyond -->
     <div class="sheet" id="expansion-beyond">
-      <div class="sheet-head">
+      <span class="inlay-spine" aria-hidden="true">Expansion Beyond</span>
+      <div class="inlay">
         <h3 class="sheet-title">Expansion Beyond</h3>
-        <div class="sheet-meta">Jun 2019 – Present</div>
-      </div>
-      <div class="sheet-specs">
-        <div class="spec">STUDIO <b>Expansion Games LLC</b></div>
-        <div class="spec">ENGINE <b>Unity (C#)</b></div>
-        <div class="spec">PLATFORM <b>iOS</b></div>
-        <div class="spec">TEAM <b>5–10</b></div>
-      </div>
-      <div class="sheet-body">
-        <p class="sheet-desc">Live sci-fi survival game on iOS with ongoing content updates; built from the first prototype as the only Unity developer in a 5–10 person team.</p>
-        <div class="frame">
-          <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
-          <span class="corner corner--bl"></span><span class="corner corner--br"></span>
-          <div class="video-frame">
-            <button type="button" class="yt-facade" data-id="U0Aj2vPXBTs" data-title="Expansion Beyond trailer" aria-label="Play Expansion Beyond trailer"><img src="https://i.ytimg.com/vi/U0Aj2vPXBTs/hqdefault.jpg" srcset="https://i.ytimg.com/vi/U0Aj2vPXBTs/mqdefault.jpg 320w, https://i.ytimg.com/vi/U0Aj2vPXBTs/hqdefault.jpg 480w, https://i.ytimg.com/vi/U0Aj2vPXBTs/sddefault.jpg 640w, https://i.ytimg.com/vi/U0Aj2vPXBTs/maxresdefault.jpg 1280w" sizes="(max-width:640px) calc(100vw - 98px), 820px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
-          </div>
+        <div class="video-frame">
+          <button type="button" class="yt-facade" data-id="U0Aj2vPXBTs" data-title="Expansion Beyond trailer" aria-label="Play Expansion Beyond trailer"><img src="https://i.ytimg.com/vi/U0Aj2vPXBTs/hqdefault.jpg" srcset="https://i.ytimg.com/vi/U0Aj2vPXBTs/mqdefault.jpg 320w, https://i.ytimg.com/vi/U0Aj2vPXBTs/hqdefault.jpg 480w, https://i.ytimg.com/vi/U0Aj2vPXBTs/sddefault.jpg 640w, https://i.ytimg.com/vi/U0Aj2vPXBTs/maxresdefault.jpg 1280w" sizes="(max-width:640px) calc(100vw - 90px), 520px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
         </div>
-        <ul class="sheet-notes">
-          <li>Crafting and base-building progression systems, including resource extraction and a cloning/respawn mechanic</li>
-          <li>Combat/AI logic for hostile creature encounters</li>
-          <li>Gameplay tools and UI supporting regular live-content updates</li>
-          <li>Implemented player controls, plus UI, sound and animation setup</li>
-          <li>Did a lot of the level design, and designed how the parallax works</li>
-        </ul>
-        <a class="sheet-link" href="https://apps.apple.com/us/app/expansion-beyond/id6759971613" target="_blank" rel="noopener">→ view on App Store</a>
+        <div class="blurb">
+          <p class="sheet-desc">Live sci-fi survival game on iOS with ongoing content updates; built from the first prototype as the only Unity developer in a 5–10 person team.</p>
+          <ul class="sheet-notes">
+            <li>Crafting and base-building progression systems, including resource extraction and a cloning/respawn mechanic</li>
+            <li>Combat/AI logic for hostile creature encounters</li>
+            <li>Gameplay tools and UI supporting regular live-content updates</li>
+            <li>Implemented player controls, plus UI, sound and animation setup</li>
+            <li>Did a lot of the level design, and designed how the parallax works</li>
+          </ul>
+          <a class="sheet-link" href="https://apps.apple.com/us/app/expansion-beyond/id6759971613" target="_blank" rel="noopener">→ view on App Store</a>
+        </div>
+        <div class="stills">
+          <a class="still" href="expansion-1.jpg"><img src="expansion-1.jpg" alt="Expansion Beyond: the player faces a clawed alien predator in a swamp" width="960" height="540" loading="lazy" decoding="async"></a>
+          <a class="still" href="expansion-2.jpg"><img src="expansion-2.jpg" alt="Expansion Beyond: a windmill, a pumpjack and a drill beam harvesting resources" width="960" height="540" loading="lazy" decoding="async"></a>
+          <a class="still" href="expansion-3.jpg"><img src="expansion-3.jpg" alt="Expansion Beyond: the base interior with a cloning tank, generator and robot arm" width="960" height="540" loading="lazy" decoding="async"></a>
+        </div>
+        <div class="inlay-foot">
+          <div class="sheet-specs">
+            <div class="spec">STUDIO <b>Expansion Games LLC</b></div>
+            <div class="spec">ENGINE <b>Unity (C#)</b></div>
+            <div class="spec">PLATFORM <b>iOS</b></div>
+            <div class="spec">TEAM <b>5–10</b></div>
+          </div>
+          <div class="barcode"><i aria-hidden="true"></i><div class="sheet-meta">Jun 2019 – Present</div></div>
+        </div>
       </div>
+      <span class="inlay-spine" aria-hidden="true">Expansion Beyond</span>
     </div>
 
     <!-- MERCS INC -->
     <div class="sheet" id="mercs-inc">
-      <div class="sheet-head">
+      <span class="inlay-spine" aria-hidden="true">MERCS INC</span>
+      <div class="inlay">
         <h3 class="sheet-title">MERCS INC</h3>
-        <div class="sheet-meta">May 2023 – May 2026</div>
-      </div>
-      <div class="sheet-specs">
-        <div class="spec">STUDIO <b>Chicken Feet Digital</b></div>
-        <div class="spec">ENGINE <b>Unreal (Blueprints)</b></div>
-        <div class="spec">PLATFORM <b>PC · Steam, upcoming</b></div>
-        <div class="spec">TEAM <b>5 (credited)</b></div>
-      </div>
-      <div class="sheet-body">
-        <p class="sheet-desc">Tactical squad-based RTS blending tower defense and RPG elements. Credited developer on the official Steam page.</p>
-        <div class="frame">
-          <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
-          <span class="corner corner--bl"></span><span class="corner corner--br"></span>
-          <div class="video-frame">
-            <button type="button" class="yt-facade" data-id="d28b-Rh8AxA" data-title="MERCS INC trailer" aria-label="Play MERCS INC trailer"><img src="https://i.ytimg.com/vi/d28b-Rh8AxA/hqdefault.jpg" srcset="https://i.ytimg.com/vi/d28b-Rh8AxA/mqdefault.jpg 320w, https://i.ytimg.com/vi/d28b-Rh8AxA/hqdefault.jpg 480w, https://i.ytimg.com/vi/d28b-Rh8AxA/sddefault.jpg 640w, https://i.ytimg.com/vi/d28b-Rh8AxA/maxresdefault.jpg 1280w" sizes="(max-width:640px) calc(100vw - 98px), 820px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
-          </div>
+        <div class="video-frame">
+          <button type="button" class="yt-facade" data-id="d28b-Rh8AxA" data-title="MERCS INC trailer" aria-label="Play MERCS INC trailer"><img src="https://i.ytimg.com/vi/d28b-Rh8AxA/hqdefault.jpg" srcset="https://i.ytimg.com/vi/d28b-Rh8AxA/mqdefault.jpg 320w, https://i.ytimg.com/vi/d28b-Rh8AxA/hqdefault.jpg 480w, https://i.ytimg.com/vi/d28b-Rh8AxA/sddefault.jpg 640w, https://i.ytimg.com/vi/d28b-Rh8AxA/maxresdefault.jpg 1280w" sizes="(max-width:640px) calc(100vw - 90px), 520px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
         </div>
-        <ul class="sheet-notes">
-          <li>Programmed squad combat and AI: vision, targeting, shooting and cover mechanics</li>
-          <li>Progression systems and internal gameplay tools supporting procedural generation and character customization</li>
-          <li>Profiled and optimized core gameplay code for a 3D top-down tactical RTS</li>
-          <li>Built the in-game economy; helped with VFX/SFX integration</li>
-        </ul>
-        <a class="sheet-link" href="https://store.steampowered.com/app/2814640/MERCS_INC/" target="_blank" rel="noopener">→ view on Steam</a>
+        <div class="blurb">
+          <p class="sheet-desc">Tactical squad-based RTS blending tower defense and RPG elements. Credited developer on the official Steam page.</p>
+          <ul class="sheet-notes">
+            <li>Programmed squad combat and AI: vision, targeting, shooting and cover mechanics</li>
+            <li>Progression systems and internal gameplay tools supporting procedural generation and character customization</li>
+            <li>Profiled and optimized core gameplay code for a 3D top-down tactical RTS</li>
+            <li>Built the in-game economy; helped with VFX/SFX integration</li>
+          </ul>
+          <a class="sheet-link" href="https://store.steampowered.com/app/2814640/MERCS_INC/" target="_blank" rel="noopener">→ view on Steam</a>
+        </div>
+        <div class="stills">
+          <a class="still" href="mercs-1.jpg"><img src="mercs-1.jpg" alt="MERCS INC: a mercenary squad fighting around an explosion in a dark warehouse" width="960" height="540" loading="lazy" decoding="async"></a>
+          <a class="still" href="mercs-2.jpg"><img src="mercs-2.jpg" alt="MERCS INC: the squad crossing a railway bridge over a canyon as creatures close in" width="960" height="540" loading="lazy" decoding="async"></a>
+          <a class="still" href="mercs-3.jpg"><img src="mercs-3.jpg" alt="MERCS INC: the squad advancing through a smoky city street" width="960" height="540" loading="lazy" decoding="async"></a>
+        </div>
+        <div class="inlay-foot">
+          <div class="sheet-specs">
+            <div class="spec">STUDIO <b>Chicken Feet Digital</b></div>
+            <div class="spec">ENGINE <b>Unreal (Blueprints)</b></div>
+            <div class="spec">PLATFORM <b>PC · Steam, upcoming</b></div>
+            <div class="spec">TEAM <b>5 (credited)</b></div>
+          </div>
+          <div class="barcode"><i aria-hidden="true"></i><div class="sheet-meta">May 2023 – May 2026</div></div>
+        </div>
       </div>
+      <span class="inlay-spine" aria-hidden="true">MERCS INC</span>
     </div>
 
     <!-- Destiny's Divide -->
     <div class="sheet" id="destinys-divide">
-      <div class="sheet-head">
+      <span class="inlay-spine" aria-hidden="true">Destiny's Divide</span>
+      <div class="inlay">
         <h3 class="sheet-title">Destiny's Divide</h3>
-        <div class="sheet-meta">Jul 2021 – Jun 2024</div>
-      </div>
-      <div class="sheet-specs">
-        <div class="spec">STUDIO <b>Fobia</b></div>
-        <div class="spec">ENGINE <b>Unreal (Blueprints)</b></div>
-        <div class="spec">PLATFORM <b>PC · Steam Early Access</b></div>
-        <div class="spec">TEAM <b>5–10</b></div>
-      </div>
-      <div class="sheet-body">
-        <p class="sheet-desc">Free-to-play PvP fantasy card game with 11 playable heroes; 140+ user reviews on Steam.</p>
-        <div class="frame">
-          <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
-          <span class="corner corner--bl"></span><span class="corner corner--br"></span>
-          <div class="video-frame">
-            <button type="button" class="yt-facade" data-id="pgTeatIXem8" data-title="Destiny's Divide trailer" aria-label="Play Destiny's Divide trailer"><img src="https://i.ytimg.com/vi/pgTeatIXem8/hqdefault.jpg" srcset="https://i.ytimg.com/vi/pgTeatIXem8/mqdefault.jpg 320w, https://i.ytimg.com/vi/pgTeatIXem8/hqdefault.jpg 480w, https://i.ytimg.com/vi/pgTeatIXem8/sddefault.jpg 640w, https://i.ytimg.com/vi/pgTeatIXem8/maxresdefault.jpg 1280w" sizes="(max-width:640px) calc(100vw - 98px), 820px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
-          </div>
+        <div class="video-frame">
+          <button type="button" class="yt-facade" data-id="pgTeatIXem8" data-title="Destiny's Divide trailer" aria-label="Play Destiny's Divide trailer"><img src="https://i.ytimg.com/vi/pgTeatIXem8/hqdefault.jpg" srcset="https://i.ytimg.com/vi/pgTeatIXem8/mqdefault.jpg 320w, https://i.ytimg.com/vi/pgTeatIXem8/hqdefault.jpg 480w, https://i.ytimg.com/vi/pgTeatIXem8/sddefault.jpg 640w, https://i.ytimg.com/vi/pgTeatIXem8/maxresdefault.jpg 1280w" sizes="(max-width:640px) calc(100vw - 90px), 520px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
         </div>
-        <ul class="sheet-notes">
-          <li>Combat/ability logic and progression systems, including the ranked ladder, seasonal rewards, and crafting economy</li>
-          <li>UI framework for deckbuilding, match flow, and progression screens</li>
-          <li>Internal gameplay tools to support rapid balance iteration across 11 heroes</li>
-        </ul>
-        <a class="sheet-link" href="https://store.steampowered.com/app/1553390/Destinys_Divide/" target="_blank" rel="noopener">→ view on Steam</a>
+        <div class="blurb">
+          <p class="sheet-desc">Free-to-play PvP fantasy card game with 11 playable heroes; 140+ user reviews on Steam.</p>
+          <ul class="sheet-notes">
+            <li>Combat/ability logic and progression systems, including the ranked ladder, seasonal rewards, and crafting economy</li>
+            <li>UI framework for deckbuilding, match flow, and progression screens</li>
+            <li>Internal gameplay tools to support rapid balance iteration across 11 heroes</li>
+          </ul>
+          <a class="sheet-link" href="https://store.steampowered.com/app/1553390/Destinys_Divide/" target="_blank" rel="noopener">→ view on Steam</a>
+        </div>
+        <div class="stills">
+          <a class="still" href="destiny-1.jpg"><img src="destiny-1.jpg" alt="Destiny's Divide: a match on a stone board with a nature ability growing over the cards" width="960" height="540" loading="lazy" decoding="async"></a>
+          <a class="still" href="destiny-2.jpg"><img src="destiny-2.jpg" alt="Destiny's Divide: a match with a row of cards lit up by an ability" width="960" height="540" loading="lazy" decoding="async"></a>
+          <a class="still" href="destiny-3.jpg"><img src="destiny-3.jpg" alt="Destiny's Divide: the deck builder, with hero cards and the current deck list" width="960" height="540" loading="lazy" decoding="async"></a>
+        </div>
+        <div class="inlay-foot">
+          <div class="sheet-specs">
+            <div class="spec">STUDIO <b>Fobia</b></div>
+            <div class="spec">ENGINE <b>Unreal (Blueprints)</b></div>
+            <div class="spec">PLATFORM <b>PC · Steam Early Access</b></div>
+            <div class="spec">TEAM <b>5–10</b></div>
+          </div>
+          <div class="barcode"><i aria-hidden="true"></i><div class="sheet-meta">Jul 2021 – Jun 2024</div></div>
+        </div>
       </div>
+      <span class="inlay-spine" aria-hidden="true">Destiny's Divide</span>
     </div>
 
     <!-- DispoZone: Waste Wars -->
     <div class="sheet" id="dispozone">
-      <div class="sheet-head">
+      <span class="inlay-spine" aria-hidden="true">DispoZone: Waste Wars</span>
+      <div class="inlay">
         <h3 class="sheet-title">DispoZone: Waste Wars</h3>
-        <div class="sheet-meta">Sep 2024 – Aug 2025</div>
-      </div>
-      <div class="sheet-specs">
-        <div class="spec">ENGINE <b>Unreal (Blueprints)</b></div>
-        <div class="spec">PLATFORM <b>PC prototype</b></div>
-      </div>
-      <div class="sheet-body">
-        <p class="sheet-desc">Top-down vehicle combat on alien planets: command a disposal squad, claim the dump sites and crush the competition.</p>
-        <div class="stills">
-          <img src="dispozone-1.jpg" alt="DispoZone gameplay: the player's tank battling enemies on an orange desert planet" width="800" height="450" loading="lazy" decoding="async">
-          <img src="dispozone-2.jpg" alt="DispoZone gameplay: fighting over a dump site on a red planet" width="800" height="450" loading="lazy" decoding="async">
-          <img src="dispozone-3.jpg" alt="DispoZone gameplay: a large green explosion on a blue planet" width="800" height="450" loading="lazy" decoding="async">
+        <a class="still" href="dispozone-1.jpg"><img src="dispozone-1.jpg" alt="DispoZone gameplay: the player's tank battling enemies on an orange desert planet" width="800" height="450" loading="lazy" decoding="async"></a>
+        <div class="blurb">
+          <p class="sheet-desc">Top-down vehicle combat on alien planets: command a disposal squad, claim the dump sites and crush the competition.</p>
+          <ul class="sheet-notes">
+            <li>Implemented all gameplay mechanics: player movement, weapon behavior, unit AI and commands</li>
+            <li>Built the destructible voxel terrain</li>
+            <li>Set the balance values: weapon damage, unit health and progression</li>
+            <li>Built the in-game economy, with level-design and VFX/SFX integration support</li>
+          </ul>
         </div>
-        <ul class="sheet-notes">
-          <li>Implemented all gameplay mechanics: player movement, weapon behavior, unit AI and commands</li>
-          <li>Built the destructible voxel terrain</li>
-          <li>Set the balance values: weapon damage, unit health and progression</li>
-          <li>Built the in-game economy, with level-design and VFX/SFX integration support</li>
-        </ul>
+        <div class="stills stills--two">
+          <a class="still" href="dispozone-2.jpg"><img src="dispozone-2.jpg" alt="DispoZone gameplay: fighting over a dump site on a red planet" width="800" height="450" loading="lazy" decoding="async"></a>
+          <a class="still" href="dispozone-3.jpg"><img src="dispozone-3.jpg" alt="DispoZone gameplay: a large green explosion on a blue planet" width="800" height="450" loading="lazy" decoding="async"></a>
+        </div>
+        <div class="inlay-foot">
+          <div class="sheet-specs">
+            <div class="spec">ENGINE <b>Unreal (Blueprints)</b></div>
+            <div class="spec">PLATFORM <b>PC prototype</b></div>
+          </div>
+          <div class="barcode"><i aria-hidden="true"></i><div class="sheet-meta">Sep 2024 – Aug 2025</div></div>
+        </div>
       </div>
+      <span class="inlay-spine" aria-hidden="true">DispoZone: Waste Wars</span>
     </div>
 
     <!-- Savage: Road to Darkness -->
     <div class="sheet" id="savage">
-      <div class="sheet-head">
+      <span class="inlay-spine" aria-hidden="true">Savage: Road to Darkness</span>
+      <div class="inlay">
         <h3 class="sheet-title">Savage: Road to Darkness <span class="badge">Unreleased</span></h3>
-        <div class="sheet-meta">2016 – 2018</div>
-      </div>
-      <div class="sheet-specs">
-        <div class="spec">ENGINE <b>Unity (C#)</b></div>
-        <div class="spec">STATUS <b>Halted pre-launch</b></div>
-      </div>
-      <div class="sheet-body">
-        <p class="sheet-desc">Early credit — contributed combat/AI logic and core gameplay systems development. Development halted pre-launch due to budget constraints.</p>
-        <div class="frame">
-          <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
-          <span class="corner corner--bl"></span><span class="corner corner--br"></span>
-          <div class="video-frame">
-            <button type="button" class="yt-facade" data-id="iJvuHZIDgfI" data-title="Savage: Road to Darkness trailer" aria-label="Play Savage: Road to Darkness trailer"><img src="https://i.ytimg.com/vi/iJvuHZIDgfI/hqdefault.jpg" srcset="https://i.ytimg.com/vi/iJvuHZIDgfI/mqdefault.jpg 320w, https://i.ytimg.com/vi/iJvuHZIDgfI/hqdefault.jpg 480w, https://i.ytimg.com/vi/iJvuHZIDgfI/sddefault.jpg 640w" sizes="(max-width:640px) calc(100vw - 98px), 820px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
+        <div class="video-frame">
+          <button type="button" class="yt-facade" data-id="iJvuHZIDgfI" data-title="Savage: Road to Darkness trailer" aria-label="Play Savage: Road to Darkness trailer"><img src="https://i.ytimg.com/vi/iJvuHZIDgfI/hqdefault.jpg" srcset="https://i.ytimg.com/vi/iJvuHZIDgfI/mqdefault.jpg 320w, https://i.ytimg.com/vi/iJvuHZIDgfI/hqdefault.jpg 480w, https://i.ytimg.com/vi/iJvuHZIDgfI/sddefault.jpg 640w" sizes="(max-width:640px) calc(100vw - 90px), 520px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
+        </div>
+        <div class="blurb">
+          <p class="sheet-desc">Early credit — contributed combat/AI logic and core gameplay systems development. Development halted pre-launch due to budget constraints.</p>
+        </div>
+        <div class="stills">
+          <a class="still" href="savage-1.jpg"><img src="savage-1.jpg" alt="Savage: Road to Darkness: the crocodile hero slashing flying enemies in a purple night forest" width="960" height="540" loading="lazy" decoding="async"></a>
+          <a class="still" href="savage-2.jpg"><img src="savage-2.jpg" alt="Savage: Road to Darkness: two creatures on the shore of a teal lake" width="960" height="540" loading="lazy" decoding="async"></a>
+          <a class="still" href="savage-3.jpg"><img src="savage-3.jpg" alt="Savage: Road to Darkness: the crocodile warrior standing in a red canyon" width="960" height="540" loading="lazy" decoding="async"></a>
+        </div>
+        <div class="inlay-foot">
+          <div class="sheet-specs">
+            <div class="spec">ENGINE <b>Unity (C#)</b></div>
+            <div class="spec">STATUS <b>Halted pre-launch</b></div>
           </div>
+          <div class="barcode"><i aria-hidden="true"></i><div class="sheet-meta">2016 – 2018</div></div>
         </div>
       </div>
+      <span class="inlay-spine" aria-hidden="true">Savage: Road to Darkness</span>
     </div>
     </div>
   <script src="shelf.js"></script>
@@ -828,7 +855,7 @@
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold:0.12 });
-  document.querySelectorAll('.reveal, .frame').forEach(el=>io.observe(el));
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   // Trailer facades: load the (privacy-enhanced) player only when asked for.
   document.querySelectorAll('.yt-facade').forEach(btn=>{
