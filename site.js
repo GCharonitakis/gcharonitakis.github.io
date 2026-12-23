@@ -125,7 +125,8 @@
 
   let ac, out, song, music, menu, bar = 4, next = 0, timer = 0;
   let saved = null; try { saved = localStorage.getItem('sound'); } catch (e) {}
-  let on = saved !== 'off';
+  // off until the visitor asks for it; the choice is remembered
+  let on = saved === 'on';
 
   function build() {
     ac = new Audio(); out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination);
@@ -160,11 +161,11 @@
     on = value; show(); if (on) play(); else stop();
     if (remember) try { localStorage.setItem('sound', on ? 'on' : 'off'); } catch (e) {}
   }
-  // before the music has been able to start, pressing the button starts it instead of switching it off
+  // if sound was left on but the music has not been able to start yet, pressing the button starts it instead of switching it off
   buttons.forEach(b => b.addEventListener('click', () => set(!on || !playing, true)));
   show();
 
-  // Browsers hold sound back until the visitor's first click, tap or key press, so start there
+  // Browsers hold sound back until the first click, tap or key press, so a returning visitor who left sound on gets it back there
   const FIRST = ['pointerup', 'keydown', 'click'];
   const first = e => {
     if (e.target.closest && e.target.closest('.sound')) return;
