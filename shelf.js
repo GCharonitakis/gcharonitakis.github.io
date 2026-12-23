@@ -24,7 +24,7 @@
     const old = panels[current], refocus = old && old.contains(document.activeElement);
     if (old) old.querySelectorAll('.video-frame iframe').forEach(f => f.replaceWith(f.facade));   // stops the trailer
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
-    panels.forEach((p, k) => { p.classList.toggle('on', k === i); p.classList.toggle('fresh', k === i && !!old); });
+    panels.forEach((p, k) => { p.classList.toggle('on', k === i); });
     current = i;
     if (refocus) tabs[i].focus({ preventScroll: true });
     // bring the case into view by moving the shelf only, never the page

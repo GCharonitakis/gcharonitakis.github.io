@@ -349,7 +349,7 @@
   /* with shelf.js: one project at a time. On wide screens the five share one grid cell,
      so the case is always as tall as the longest and nothing below it moves */
   .details.tabs{ display:grid; } .details.tabs .sheet{ grid-area:1 / 1; min-width:0; visibility:hidden; }
-  .details.tabs .sheet.on{ visibility:visible; } .details.tabs .sheet.fresh{ animation:appear .15s ease-out; }
+  .details.tabs .sheet.on{ visibility:visible; }
   .details.tabs .sheet:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
   @media (min-width:861px){
     .inlay{ display:grid; grid-template:auto auto auto 1fr / minmax(0,var(--screen,1.2fr)) minmax(0,1fr); gap:18px 26px; }
@@ -431,7 +431,7 @@
     .inv-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
     .inv-text{ position:sticky; bottom:0; z-index:5; min-height:112px; padding:12px 64px 12px 12px; font-size:15px; } .inv-text span{ display:none; } .inv-text a{ display:inline-block; margin:0 12px 0 0; } .inv-text p{ margin:4px 0 0; line-height:1.4; } .inv-vital p{ flex-wrap:wrap; } .inv-vital b{ white-space:nowrap; }
   }
-  @media (prefers-reduced-motion: reduce){ .ecg path, #loading .disc{ animation:none; } .case *, #toast{ transition:none; } .case:hover .disc, .case:focus-visible .disc{ transform:translateZ(-8px); } .details.tabs .sheet.on{ animation:none; } }
+  @media (prefers-reduced-motion: reduce){ .ecg path, #loading .disc{ animation:none; } .case *, #toast{ transition:none; } .case:hover .disc, .case:focus-visible .disc{ transform:translateZ(-8px); } }
 </style>
 </head>
 <body>
