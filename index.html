@@ -346,11 +346,10 @@
   .sheet-meta{ margin-top:4px; font-size:14px; font-weight:600; line-height:1.3; text-align:center; white-space:nowrap; }
   .viewer{ width:min(960px, calc(100vw - 32px)); max-width:none; padding:0; border:3px solid #ECEDE7; background:#0C0D10; overflow:hidden; } .viewer::backdrop{ background:rgba(8,9,11,0.88); }
   .viewer img{ display:block; width:100%; height:auto; } .viewer .key{ position:absolute; top:10px; right:10px; }
-  /* with shelf.js: one project at a time, turned over as it is picked. On wide screens the five share one grid cell,
+  /* with shelf.js: one project at a time. On wide screens the five share one grid cell,
      so the case is always as tall as the longest and nothing below it moves */
-  .details.tabs{ display:grid; perspective:2400px; } .details.tabs .sheet{ grid-area:1 / 1; min-width:0; visibility:hidden; }
-  .details.tabs .sheet.on{ visibility:visible; } .details.tabs .sheet.fresh{ animation:turn-over .35s steps(9) both; }
-  @keyframes turn-over{ from{ transform:rotateY(-90deg); } }
+  .details.tabs{ display:grid; } .details.tabs .sheet{ grid-area:1 / 1; min-width:0; visibility:hidden; }
+  .details.tabs .sheet.on{ visibility:visible; } .details.tabs .sheet.fresh{ animation:appear .15s ease-out; }
   .details.tabs .sheet:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
   @media (min-width:861px){
     .inlay{ display:grid; grid-template:auto auto auto 1fr / minmax(0,var(--screen,1.2fr)) minmax(0,1fr); gap:18px 26px; }
