@@ -318,7 +318,7 @@
   /* ---------- opening a project: push in on the model, then a short disc-loading screen ---------- */
   const loading = document.getElementById('loading');
   function open(id) {
-    const el = document.getElementById(id), go = () => { el.scrollIntoView({ behavior: 'instant' }); el.querySelector('.sheet-title').focus({ preventScroll: true }); history.replaceState(null, '', '#' + id); };
+    const go = () => window.openProject(id);   // shelf.js
     if (!playing) { go(); return; }
     if (zooming) return;
     zooming = true; sfx('open'); loading.className = 'on';

@@ -99,7 +99,6 @@
   a{ color:var(--accent); text-decoration:none; }
   a:hover{ text-decoration:underline; }
   a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-  .mono{ font-family:var(--ui); }
   .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
 
   /* ---------- Nav ---------- */
@@ -160,7 +159,6 @@
   section > .divider:first-child{ margin-top:0; }
   section + section{ margin-top:80px; }
   #projects{ margin-top:56px; }
-  .sheet:last-child{ margin-bottom:0; }
   section[id], footer[id], .sheet[id]{ scroll-margin-top:64px; }
   #projects .divider{ margin-bottom:20px; }
 
@@ -179,16 +177,10 @@
   .yt-facade:hover .yt-play::before, .yt-facade:focus-visible .yt-play::before{ border-left-color:var(--bg-deep); }
   .yt-facade:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
 
-  /* ---------- Project sheets ---------- */
-  .sheet{ background:var(--panel); border:1px solid var(--line); margin-bottom:28px; box-shadow:var(--shadow); transition:transform .2s ease, box-shadow .2s ease; }
-  .sheet:hover{ transform:translateY(-3px); box-shadow:0 16px 40px rgba(0,0,0,0.55); }
+  /* ---------- Project details ---------- */
   .sheet-head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 20px; padding:20px 24px 14px; border-bottom:1px solid var(--line-soft); }
   .sheet-title{ margin:0; font-size:19px; font-weight:700; color:var(--ink); }
   .sheet-meta{ font-family:var(--ui); font-size:12px; color:var(--ink-faint); letter-spacing:0.02em; }
-  .sheet-specs{ display:flex; flex-wrap:wrap; gap:0; font-family:var(--ui); font-size:11.5px; border-bottom:1px solid var(--line-soft); }
-  .spec{ padding:10px 18px; border-right:1px solid var(--line-soft); color:var(--ink-soft); }
-  .spec b{ color:var(--ink); font-weight:600; }
-  .spec:last-child{ border-right:none; }
   .sheet-body{ padding:22px 24px 26px; }
   .sheet-desc{ font-size:14.5px; line-height:1.6; color:var(--ink); opacity:0.92; margin:0 0 16px; }
   .sheet-notes{ list-style:none; margin:18px 0 20px; padding:0; display:grid; gap:9px; }
@@ -245,8 +237,6 @@
   @media (prefers-reduced-motion: reduce){
     .js .reveal{ opacity:1; transform:none; transition:none; }
     .corner{ opacity:1; transition:none; }
-    .sheet{ transition:none; }
-    .sheet:hover{ transform:none; }
     html.loaded{ scroll-behavior:auto; }
   }
   /* ===== PS1/PS2 console theme ===== */
@@ -296,8 +286,7 @@
   @media (max-width:600px){ .nav-links{ font-size:12px; } }
   .divider .label{ font-family:var(--wide); font-size:19px; letter-spacing:0; text-transform:none; color:var(--ink); }
   .divider .tick{ display:none; } .divider .rule{ height:2px; background:linear-gradient(#000 50%, #4C5158 50%); } .divider .tick + .rule{ display:none; } .divider .label{ order:-1; }
-  .sheet, .quote, .spectable{ border:0; box-shadow:var(--bevel); }
-  .sheet:hover{ transform:none; box-shadow:var(--bevel), 0 0 0 2px var(--accent); }
+  .quote, .spectable{ border:0; box-shadow:var(--bevel); }
   .sheet-title{ font-family:var(--wide); font-weight:400; }
   .sheet-meta, .sheet-specs, .chip, .quote cite, .section-note, .sheet-link, .foot-row, .foot-brand{ font-size:14.5px; letter-spacing:0; }
   .spec-key{ font-size:15px; font-weight:600; letter-spacing:0; text-transform:none; }
@@ -332,29 +321,51 @@
   #toast{ position:fixed; left:50%; bottom:28px; z-index:70; transform:translate(-50%,90px); padding:12px 20px; background:var(--accent); color:#17181B; font-weight:600; box-shadow:inset 2px 2px 0 #FFF0A0, inset -2px -2px 0 #A38717; transition:transform .25s steps(6); visibility:hidden; }
   #toast.on{ transform:translate(-50%,0); visibility:visible; }
 
-  /* ---------- game cases ---------- */
-  .sheet{ display:grid; grid-template-columns:250px minmax(0,1fr); gap:0 64px; align-items:start; background:none; box-shadow:none; margin-bottom:72px; }
-  .sheet:hover{ box-shadow:none; }
-  .cover{ position:sticky; top:88px; perspective:1100px; padding:6px 0 0 26px; }
-  .box{ position:relative; aspect-ratio:2/2.86; transform-style:preserve-3d; transform:rotateY(24deg); transition:transform .35s steps(9); }
-  .sheet:hover .box{ transform:rotateY(12deg); }
-  .front{ position:absolute; inset:0; overflow:hidden; background:#0C0D10; border:5px solid #26282E; border-left-width:14px; box-shadow:inset 0 0 0 1px #000; }
+  /* ---------- game shelf: five cases on a plank, sized in cqw so the boxes scale with their case ---------- */
+  .shelf{ position:relative; display:flex; }
+  .case{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; padding:0; border:0; background:none; font:600 15px/1.3 var(--ui); text-align:center; color:var(--ink-soft); cursor:pointer; }
+  .case:hover{ text-decoration:none; color:var(--ink); }
+  .cover{ display:block; container-type:inline-size; perspective:900px; padding:20px 0 0; }
+  .box{ display:block; position:relative; width:64cqw; margin-left:17cqw; aspect-ratio:2/2.86; transform-style:preserve-3d; transform:rotateY(24deg); transition:transform .35s steps(9); }
+  .case:hover .box, .case:focus-visible .box{ transform:translateY(-5px) rotateY(12deg); }
+  .front{ position:absolute; inset:0; overflow:hidden; background:#0C0D10; border:2cqw solid #26282E; border-left-width:5cqw; box-shadow:inset 0 0 0 1px #000; }
   .front::after{ content:""; position:absolute; inset:0; background:linear-gradient(115deg, rgba(255,255,255,0.2) 0 12%, rgba(255,255,255,0.03) 12.5% 38%, transparent 38.5%); }
-  .front img{ position:absolute; left:0; top:30px; width:100%; height:calc(100% - 30px); object-fit:cover; }
-  .band{ position:absolute; inset:0 0 auto; height:30px; padding:0 10px; background:#0C0D10; font-size:14px; font-weight:600; line-height:30px; color:var(--ink); }
-  .spine{ position:absolute; top:0; bottom:0; right:100%; width:34px; transform-origin:right; transform:rotateY(-90deg); background:#1B1D22; border:solid #34373E; border-width:5px 1px; display:grid; place-items:center; }
-  .spine b{ writing-mode:vertical-rl; transform:rotate(180deg); font-family:var(--wide); font-weight:400; font-size:12px; white-space:nowrap; color:var(--accent); }
-  .box .disc{ position:absolute; width:86%; aspect-ratio:1; top:16%; left:9%; transform:translateZ(-16px); transition:transform .5s steps(12); }
-  .sheet:hover .box .disc{ transform:translate3d(38%,0,-16px) rotate(200deg); }
-  .back{ display:flex; flex-direction:column; background:var(--panel); box-shadow:var(--bevel); }
-  .back .sheet-specs{ order:3; display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:2px; background:#0C0D10; border:0; margin:2px; }
-  .back .spec{ padding:12px 16px; border:0; background:var(--panel-soft); font-size:13px; } .back .spec b{ display:block; margin-top:2px; font-size:15.5px; }
-  .sheet-title:focus{ outline:none; }
+  .front img{ position:absolute; left:0; top:11cqw; width:100%; height:calc(100% - 11cqw); object-fit:cover; }
+  .band{ position:absolute; inset:0 0 auto; height:11cqw; padding:0 3cqw; background:#0C0D10; font-size:clamp(10px,6.4cqw,14px); font-weight:600; line-height:11cqw; text-align:left; white-space:nowrap; color:var(--ink); }
+  .spine{ position:absolute; top:0; bottom:0; right:100%; width:10cqw; transform-origin:right; transform:rotateY(-90deg); background:#1B1D22; border:solid #34373E; border-width:2cqw 1px; display:grid; place-items:center; }
+  .spine b{ writing-mode:vertical-rl; transform:rotate(180deg); font-family:var(--wide); font-weight:400; font-size:4.1cqw; line-height:1; white-space:nowrap; color:var(--accent); }
+  .box .disc{ position:absolute; width:86%; aspect-ratio:1; top:16%; left:9%; transform:translateZ(-8px); transition:transform .5s steps(12); }
+  .case:hover .disc, .case:focus-visible .disc{ transform:translate3d(38%,0,-8px) rotate(200deg); }
+  /* the plank runs on from case to case; the selected stretch lights up */
+  .case-name{ flex:1; padding:10px 8px 12px; border-top:8px solid #4A4F57; box-shadow:inset 0 2px 0 #000; text-wrap:balance; }
+  .case:hover .case-name{ border-color:#7A8088; }
+  .case:focus-visible{ outline:3px solid var(--ink); outline-offset:-3px; }
+  .case[aria-selected="true"]{ color:var(--accent); }
+  .case[aria-selected="true"] .box{ transform:translateY(-10px) rotateY(12deg); }
+  .case[aria-selected="true"] .front{ border-color:var(--accent); }
+  .case[aria-selected="true"] .case-name{ border-color:var(--accent); background:var(--accent-soft); }
+
+  .sheet{ display:flex; flex-direction:column; margin-top:28px; background:var(--panel); box-shadow:var(--bevel); }
+  .sheet-specs{ order:3; margin:auto 2px 2px; display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:2px; background:#0C0D10; }
+  .spec{ padding:12px 16px; background:var(--panel-soft); font-size:13px; color:var(--ink-soft); } .spec b{ display:block; margin-top:2px; font-size:15.5px; font-weight:600; color:var(--ink); }
   .stills{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; } .stills img{ display:block; width:100%; height:auto; } .stills img:first-child{ grid-column:1 / -1; }
   .badge{ font-size:13px; letter-spacing:0; text-transform:none; }
-  @media (max-width:860px){
-    .sheet{ grid-template-columns:minmax(0,1fr); gap:24px; } .cover{ position:static; width:210px; }
+  /* with shelf.js: one project at a time. On wide screens the five share one grid cell, so the panel is always as tall
+     as the longest and nothing below it moves */
+  .details.tabs{ display:grid; } .details.tabs .sheet{ grid-area:1 / 1; min-width:0; visibility:hidden; }
+  .details.tabs .sheet.on{ visibility:visible; } .details.tabs .sheet.fresh{ animation:appear .15s ease-out; }
+  .details.tabs .sheet:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  @media (min-width:861px){
+    .sheet-body{ flex:1; display:grid; grid-template:auto auto 1fr / minmax(0,1.25fr) minmax(0,1fr); gap:0 28px; }
+    .sheet-body > *{ grid-column:2; } .sheet-body > .frame, .sheet-body > .stills{ grid-area:1 / 1 / 4 / 2; align-self:start; }
   }
+  @media (max-width:860px){ .details.tabs .sheet:not(.on){ display:none; } .case{ font-size:14px; } }
+  /* phones: swipe along the shelf, always with part of the next case showing */
+  @media (max-width:640px){
+    .shelf{ margin:0 -24px; padding:0 24px; overflow:auto hidden; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#59616B transparent; }
+    .case{ flex:0 0 28vw; scroll-snap-align:center; }
+  }
+  @media (max-width:480px){ .case{ flex-basis:40vw; } }
 
   .quote:nth-child(n){ break-after:auto; }
   /* ---------- client feedback: dialogue box ---------- */
@@ -418,7 +429,7 @@
     .inv-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
     .inv-text{ position:sticky; bottom:0; z-index:5; min-height:112px; padding:12px 64px 12px 12px; font-size:15px; } .inv-text span{ display:none; } .inv-text a{ display:inline-block; margin:0 12px 0 0; } .inv-text p{ margin:4px 0 0; line-height:1.4; } .inv-vital p{ flex-wrap:wrap; } .inv-vital b{ white-space:nowrap; }
   }
-  @media (prefers-reduced-motion: reduce){ .ecg path, #loading .disc{ animation:none; } .box, .box .disc, #toast{ transition:none; } .sheet:hover .box .disc{ transform:translateZ(-16px); } }
+  @media (prefers-reduced-motion: reduce){ .ecg path, #loading .disc{ animation:none; } .case *, #toast{ transition:none; } .case:hover .disc, .case:focus-visible .disc{ transform:translateZ(-8px); } .details.tabs .sheet.on{ animation:none; } }
 </style>
 </head>
 <body>
@@ -483,18 +494,55 @@
   <!-- PROJECTS -->
   <section id="projects">
     <div class="divider reveal"><span class="tick"></span><span class="rule"></span><h2 class="label">Projects</h2><span class="rule"></span><span class="tick"></span></div>
-    <!-- Expansion Beyond -->
-    <div class="sheet reveal" id="expansion-beyond">
-      <div class="cover cover--expansion-beyond" aria-hidden="true">
-        <div class="box">
+    <!-- the shelf: plain links here, turned into tabs by shelf.js -->
+    <div class="shelf reveal">
+      <a class="case" href="#expansion-beyond">
+        <span class="cover" aria-hidden="true"><span class="box">
           <i class="disc"></i>
-          <div class="spine"><b>Expansion Beyond</b></div>
-          <div class="front"><span class="band">iOS</span><img src="expansion-cover.jpg" alt="" loading="lazy" decoding="async"></div>
-        </div>
-      </div>
-      <div class="back">
+          <span class="spine"><b>Expansion Beyond</b></span>
+          <span class="front"><span class="band">iOS</span><img src="expansion-cover.jpg" alt="" loading="lazy" decoding="async"></span>
+        </span></span>
+        <span class="case-name">Expansion Beyond</span>
+      </a>
+      <a class="case" href="#mercs-inc">
+        <span class="cover" aria-hidden="true"><span class="box">
+          <i class="disc"></i>
+          <span class="spine"><b>MERCS INC</b></span>
+          <span class="front"><span class="band">PC</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814640/library_600x900.jpg" srcset="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814640/library_600x900.jpg 1x, https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814640/library_600x900_2x.jpg 2x" alt="" loading="lazy" decoding="async"></span>
+        </span></span>
+        <span class="case-name">MERCS INC</span>
+      </a>
+      <a class="case" href="#destinys-divide">
+        <span class="cover" aria-hidden="true"><span class="box">
+          <i class="disc"></i>
+          <span class="spine"><b>Destiny's Divide</b></span>
+          <span class="front"><span class="band">PC</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1553390/library_600x900.jpg" srcset="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1553390/library_600x900.jpg 1x, https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1553390/library_600x900_2x.jpg 2x" alt="" loading="lazy" decoding="async"></span>
+        </span></span>
+        <span class="case-name">Destiny's Divide</span>
+      </a>
+      <a class="case" href="#dispozone">
+        <span class="cover" aria-hidden="true"><span class="box">
+          <i class="disc"></i>
+          <span class="spine"><b>DispoZone: Waste Wars</b></span>
+          <span class="front"><span class="band">PC prototype</span><img src="dispozone-cover.jpg" alt="" loading="lazy" decoding="async"></span>
+        </span></span>
+        <span class="case-name">DispoZone: Waste Wars</span>
+      </a>
+      <a class="case" href="#savage">
+        <span class="cover" aria-hidden="true"><span class="box">
+          <i class="disc"></i>
+          <span class="spine"><b>Savage: Road to Darkness</b></span>
+          <span class="front"><span class="band">Unreleased</span><img src="savage-cover.jpg" alt="" loading="lazy" decoding="async"></span>
+        </span></span>
+        <span class="case-name">Savage: Road to Darkness</span>
+      </a>
+    </div>
+
+    <div class="details">
+    <!-- Expansion Beyond -->
+    <div class="sheet" id="expansion-beyond">
       <div class="sheet-head">
-        <h3 class="sheet-title" tabindex="-1">Expansion Beyond</h3>
+        <h3 class="sheet-title">Expansion Beyond</h3>
         <div class="sheet-meta">Jun 2019 – Present</div>
       </div>
       <div class="sheet-specs">
@@ -521,21 +569,12 @@
         </ul>
         <a class="sheet-link" href="https://apps.apple.com/us/app/expansion-beyond/id6759971613" target="_blank" rel="noopener">→ view on App Store</a>
       </div>
-      </div>
     </div>
 
     <!-- MERCS INC -->
-    <div class="sheet reveal" id="mercs-inc">
-      <div class="cover cover--mercs-inc" aria-hidden="true">
-        <div class="box">
-          <i class="disc"></i>
-          <div class="spine"><b>MERCS INC</b></div>
-          <div class="front"><span class="band">PC</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814640/library_600x900.jpg" srcset="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814640/library_600x900.jpg 1x, https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814640/library_600x900_2x.jpg 2x" alt="" loading="lazy" decoding="async"></div>
-        </div>
-      </div>
-      <div class="back">
+    <div class="sheet" id="mercs-inc">
       <div class="sheet-head">
-        <h3 class="sheet-title" tabindex="-1">MERCS INC</h3>
+        <h3 class="sheet-title">MERCS INC</h3>
         <div class="sheet-meta">May 2023 – May 2026</div>
       </div>
       <div class="sheet-specs">
@@ -561,21 +600,12 @@
         </ul>
         <a class="sheet-link" href="https://store.steampowered.com/app/2814640/MERCS_INC/" target="_blank" rel="noopener">→ view on Steam</a>
       </div>
-      </div>
     </div>
 
     <!-- Destiny's Divide -->
-    <div class="sheet reveal" id="destinys-divide">
-      <div class="cover cover--destinys-divide" aria-hidden="true">
-        <div class="box">
-          <i class="disc"></i>
-          <div class="spine"><b>Destiny's Divide</b></div>
-          <div class="front"><span class="band">PC</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1553390/library_600x900.jpg" srcset="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1553390/library_600x900.jpg 1x, https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1553390/library_600x900_2x.jpg 2x" alt="" loading="lazy" decoding="async"></div>
-        </div>
-      </div>
-      <div class="back">
+    <div class="sheet" id="destinys-divide">
       <div class="sheet-head">
-        <h3 class="sheet-title" tabindex="-1">Destiny's Divide</h3>
+        <h3 class="sheet-title">Destiny's Divide</h3>
         <div class="sheet-meta">Jul 2021 – Jun 2024</div>
       </div>
       <div class="sheet-specs">
@@ -600,21 +630,12 @@
         </ul>
         <a class="sheet-link" href="https://store.steampowered.com/app/1553390/Destinys_Divide/" target="_blank" rel="noopener">→ view on Steam</a>
       </div>
-      </div>
     </div>
 
     <!-- DispoZone: Waste Wars -->
-    <div class="sheet reveal" id="dispozone">
-      <div class="cover cover--dispozone" aria-hidden="true">
-        <div class="box">
-          <i class="disc"></i>
-          <div class="spine"><b>DispoZone: Waste Wars</b></div>
-          <div class="front"><span class="band">PC prototype</span><img src="dispozone-cover.jpg" alt="" loading="lazy" decoding="async"></div>
-        </div>
-      </div>
-      <div class="back">
+    <div class="sheet" id="dispozone">
       <div class="sheet-head">
-        <h3 class="sheet-title" tabindex="-1">DispoZone: Waste Wars</h3>
+        <h3 class="sheet-title">DispoZone: Waste Wars</h3>
         <div class="sheet-meta">Sep 2024 – Aug 2025</div>
       </div>
       <div class="sheet-specs">
@@ -635,21 +656,12 @@
           <li>Built the in-game economy, with level-design and VFX/SFX integration support</li>
         </ul>
       </div>
-      </div>
     </div>
 
     <!-- Savage: Road to Darkness -->
-    <div class="sheet reveal" id="savage">
-      <div class="cover cover--savage" aria-hidden="true">
-        <div class="box">
-          <i class="disc"></i>
-          <div class="spine"><b>Savage: Road to Darkness</b></div>
-          <div class="front"><span class="band">Unreleased</span><img src="savage-cover.jpg" alt="" loading="lazy" decoding="async"></div>
-        </div>
-      </div>
-      <div class="back">
+    <div class="sheet" id="savage">
       <div class="sheet-head">
-        <h3 class="sheet-title" tabindex="-1">Savage: Road to Darkness <span class="badge">Unreleased</span></h3>
+        <h3 class="sheet-title">Savage: Road to Darkness <span class="badge">Unreleased</span></h3>
         <div class="sheet-meta">2016 – 2018</div>
       </div>
       <div class="sheet-specs">
@@ -666,14 +678,15 @@
           </div>
         </div>
       </div>
-      </div>
     </div>
+    </div>
+  <script src="shelf.js"></script>
   </section>
 
   <!-- CLIENT FEEDBACK -->
   <section id="feedback">
     <div class="divider reveal"><span class="tick"></span><span class="rule"></span><h2 class="label">Client feedback</h2><span class="rule"></span><span class="tick"></span></div>
-    <p class="section-note reveal">From client reviews · <a href="https://www.upwork.com/freelancers/~01bbd0fe09ebf28932" target="_blank" rel="noopener">read them on Upwork ↗</a></p>
+    <p class="section-note reveal">From client reviews on Upwork and LinkedIn · <a href="https://www.upwork.com/freelancers/~01bbd0fe09ebf28932" target="_blank" rel="noopener">read more on Upwork ↗</a></p>
     <div class="quotes">
       <blockquote class="quote reveal">
         <p>"His combination of creativity, flexibility and ease with ambiguity is exactly what it takes to go from zero to one."</p>
@@ -825,6 +838,7 @@
       f.title = btn.dataset.title;
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       f.allowFullscreen = true;
+      f.facade = btn;   // shelf.js puts it back when another project is selected
       btn.replaceWith(f);
       f.focus();
     });
