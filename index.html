@@ -407,7 +407,7 @@
   .slot{ position:relative; display:flex; flex-direction:column; align-items:center; min-height:122px; padding:4px 4px 8px; cursor:pointer; font:500 13.5px/1.2 var(--ui); text-align:center; color:var(--ink); }
   .slot canvas{ width:72px; height:72px; margin-bottom:3px; image-rendering:pixelated; }
   .slot i{ position:absolute; top:4px; right:7px; font:600 15px/1 var(--ui); color:var(--vital); }
-  .slot:hover{ background:#1C232D; } .slot.off{ opacity:0.28; } div.slot{ cursor:default; background:#0A0D12; }
+  .slot:hover{ background:#1C232D; } .slot[hidden]{ display:none; } div.slot{ cursor:default; background:#0A0D12; }
   .slot[aria-pressed="true"]{ background:#2A2C1C; border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
   .inv-text{ padding:16px 16px 12px; font-size:15.5px; }
   .inv-text h3{ margin:0 0 4px; font-family:var(--wide); font-weight:400; font-size:16px; line-height:1.35; color:var(--accent); } .inv-text span{ color:var(--ink-soft); }
@@ -415,7 +415,7 @@
   @media (max-width:860px){
     .inv{ grid-template:none / minmax(0,1fr); padding:8px; gap:8px; } .inv-main{ grid-area:auto; } .inv-side{ display:flex; gap:8px; } .inv-vital{ flex:1; display:flex; flex-direction:column; justify-content:space-between; }
     .inv-look{ flex:1; min-height:0; } .inv-look canvas{ width:140px; height:140px; }
-    .inv-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } div.slot:nth-last-child(-n+3), .slot.off{ display:none; }
+    .inv-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
     .inv-text{ position:sticky; bottom:0; z-index:5; min-height:112px; padding:12px 64px 12px 12px; font-size:15px; } .inv-text span{ display:none; } .inv-text a{ display:inline-block; margin:0 12px 0 0; } .inv-text p{ margin:4px 0 0; line-height:1.4; } .inv-vital p{ flex-wrap:wrap; } .inv-vital b{ white-space:nowrap; }
   }
   @media (prefers-reduced-motion: reduce){ .ecg path, #loading .disc{ animation:none; } .box, .box .disc, #toast{ transition:none; } .sheet:hover .box .disc{ transform:translateZ(-16px); } }

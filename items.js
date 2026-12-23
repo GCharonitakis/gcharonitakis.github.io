@@ -132,7 +132,14 @@
       slots.push(b); grid.append(b);
     });
   });
-  while (grid.children.length % 6) grid.append(make('div', 'inv-pane slot'));
+  // empty slots fill the case: all of it on wide screens so it keeps its size, just the last row on phones
+  const blanks = [], narrow = matchMedia('(max-width:860px)');
+  function pack() {
+    const n = slots.filter(s => !s.hidden).length, want = narrow.matches ? (3 - n % 3) % 3 : Math.ceil(slots.length / 6) * 6 - n;
+    while (blanks.length < want) { const b = make('div', 'inv-pane slot'); blanks.push(b); grid.append(b); }
+    blanks.forEach((b, i) => { b.hidden = i >= want; });
+  }
+  narrow.addEventListener('change', pack); pack();
 
   let chosen = null, angle = 0;
   function choose(b) {
@@ -149,14 +156,14 @@
     const t = make('button', '', group); t.type = 'button'; t.setAttribute('aria-pressed', !i);
     t.addEventListener('click', () => {
       [...tabs.children].forEach(o => o.setAttribute('aria-pressed', o === t));
-      slots.forEach(s => s.classList.toggle('off', i > 0 && s.info.group !== group));
-      if (chosen.classList.contains('off')) choose(slots.find(s => s.info.group === group));
+      slots.forEach(s => { s.hidden = i > 0 && s.info.group !== group; });
+      pack(); if (chosen.hidden) choose(slots.find(s => s.info.group === group));
     });
     tabs.append(t);
   });
   grid.addEventListener('keydown', e => {
-    const i = slots.indexOf(e.target), cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-    const to = slots[i + ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key] || NaN)];
+    const open = slots.filter(s => !s.hidden), i = open.indexOf(e.target), cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    const to = open[i + ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key] || NaN)];
     if (i < 0 || !e.key.startsWith('Arrow')) return;
     e.preventDefault(); if (to) { to.focus(); choose(to); if (window.sfx) window.sfx('move'); }
   });

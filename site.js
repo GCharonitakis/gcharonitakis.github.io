@@ -160,7 +160,8 @@
     on = value; show(); if (on) play(); else stop();
     if (remember) try { localStorage.setItem('sound', on ? 'on' : 'off'); } catch (e) {}
   }
-  buttons.forEach(b => b.addEventListener('click', () => set(!on, true)));
+  // before the music has been able to start, pressing the button starts it instead of switching it off
+  buttons.forEach(b => b.addEventListener('click', () => set(!on || !playing, true)));
   show();
 
   // Browsers hold sound back until the visitor's first click, tap or key press, so start there
