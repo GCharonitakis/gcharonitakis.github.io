@@ -83,3 +83,11 @@ const whileVisible = (el, frame) => {           // calls frame(seconds) only whi
   new ResizeObserver(size).observe(canvas); size();
   if (!calm) whileVisible(canvas, dt => { turn += dt * 0.18; scan = (scan + dt * 5) % (N + 8); draw(); });
 })();
+
+/* ---------- the speakers next to the three quotes at the top of the feedback ---------- */
+(() => {
+  const faces = [...document.querySelectorAll('.npc')]; let time = 0;
+  if (!window.paintModel) { faces.forEach(f => { f.hidden = true; }); return; }
+  const draw = () => faces.forEach((f, i) => window.paintModel(f.dataset.npc, f, Math.sin(time * 0.8 + i * 1.3) * 0.35 + 0.25));
+  draw(); if (!calm) whileVisible(document.querySelector('.trust'), dt => { time += dt; draw(); });
+})();

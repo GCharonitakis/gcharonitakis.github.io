@@ -52,7 +52,6 @@
 <link rel="preconnect" href="https://is1-ssl.mzstatic.com">
 <script>
   document.documentElement.classList.add('js');
-  try{ if(!sessionStorage.booted && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('booting'); sessionStorage.booted = 1; }catch(e){}
 </script>
 <style>
   /* both fonts are self-hosted under the SIL Open Font License, see fonts/OFL-*.txt */
@@ -432,61 +431,182 @@
     .inv-text{ position:sticky; bottom:0; z-index:5; min-height:112px; padding:12px 64px 12px 12px; font-size:15px; } .inv-text span{ display:none; } .inv-text a{ display:inline-block; margin:0 12px 0 0; } .inv-text p{ margin:4px 0 0; line-height:1.4; } .inv-vital p{ flex-wrap:wrap; } .inv-vital b{ white-space:nowrap; }
   }
   @media (prefers-reduced-motion: reduce){ .ecg path, #loading .disc{ animation:none; } .case *, #toast{ transition:none; } .case:hover .disc, .case:focus-visible .disc{ transform:translateZ(-8px); } }
+
+  header.nav nav.nav-links{ align-items:center; }
+  .nav-links .nav-mail, nav .nav-mail{ padding:7px 12px; color:#17181B; background:var(--accent); font-weight:700; box-shadow:var(--bevel); white-space:nowrap; } nav .nav-mail:hover{ color:#17181B; background:#FFE27A; }
+  @media (max-width:640px){ nav .nav-mail{ padding:6px 8px; } }
+  /* ---------- first screen: gameplay reel and proof ---------- */
+  .lead{ background:#131418; padding-top:36px; }
+  .lead > .wrap{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:28px 44px; align-items:center; }
+  .lead .eyebrow{ margin:0; line-height:1.45; }
+  .lead h1{ margin:14px 0 16px; font:400 clamp(26px,3vw,38px)/1.22 var(--wide); letter-spacing:-0.02em; text-shadow:2px 2px 0 #000; text-wrap:balance; }
+  .lead .pitch{ font-size:17px; margin-bottom:22px; }
+  .lead-go{ display:flex; flex-wrap:wrap; gap:10px; } .lead-go .btn{ padding:12px 18px; } .lead-go .btn--primary{ flex:1 0 100%; text-align:center; font-size:18px; }
+  .btn--plain{ flex:1; text-align:center; white-space:nowrap; color:var(--ink); background:#3A3E44; box-shadow:var(--bevel); } .btn--plain:hover{ color:#17181B; background:#D9DBD7; }
+  .reel{ background:#0C0D10; padding:6px; box-shadow:var(--bevel), 0 18px 34px rgba(0,0,0,0.5); }
+  .reel-screen{ position:relative; aspect-ratio:16/9; overflow:hidden; background:#000; }
+  .reel-screen video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; visibility:hidden; } .reel-screen .on{ visibility:visible; }
+  .reel-bar{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin-top:6px; }
+  .reel-bar button:not(.key){ padding:9px 12px; border:0; border-top:4px solid #4A4F57; text-align:left; font:15px/1.3 var(--ui); color:var(--ink-soft); background:var(--panel); cursor:pointer; }
+  .reel-bar b{ display:block; font-weight:600; color:var(--ink); } .reel-bar span{ font-size:14px; }
+  .reel-bar button[aria-current="true"]{ border-top-color:var(--accent); background:#33363C; } .reel-bar button:not(.key):hover{ background:#3A3E44; }
+  .reel-pause{ height:auto; min-height:44px; }
+  .proof{ margin-top:34px; background:var(--accent); color:#17181B; }
+  .proof ul{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 44px; margin:0 auto; padding-block:18px; list-style:none; font-size:16px; line-height:1.4; }
+  .proof b{ display:block; font-size:19px; font-weight:700; }
+  section.hero{ margin-top:0; padding:22px 0 26px; } .hero .wrap{ grid-template-columns:minmax(0,1fr); }
+  .browser{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:0 32px; align-items:center; } #stage{ height:340px; }
+  .trust{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .trust blockquote{ margin:0; padding:22px 24px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; background:linear-gradient(#263044, #141924); border:3px solid #B9BCB9; border-right-color:#6E7274; border-bottom-color:#6E7274; }
+  .trust p{ margin:0; font-size:18px; line-height:1.55; } .trust cite{ font-style:normal; font-weight:600; color:var(--accent); }
+  .more{ margin-top:18px; } .more summary{ display:inline-flex; align-items:center; list-style:none; } .more summary::-webkit-details-marker{ display:none; } .more[open] summary{ margin-bottom:18px; }
+  .brief .brief-goals, .brief .brief-view{ grid-column:span 2; }
+  .brief-team ul{ margin:0; padding:0; list-style:none; display:grid; gap:12px; } .brief-team li{ padding-left:14px; border-left:3px solid var(--accent); font-size:16px; line-height:1.45; }
+  @media (max-width:860px){
+    .lead{ padding-top:22px; } .lead > .wrap, .browser{ grid-template-columns:minmax(0,1fr); } .trust{ grid-template-columns:minmax(0,1fr); }
+    #stage{ height:260px; } .brief .brief-goals, .brief .brief-view{ grid-column:1 / -1; }
+  }
+  @media (max-width:640px){
+    .reel{ margin:0 -14px; } .reel-bar button:not(.key){ padding:8px; font-size:14px; } .reel-bar span{ display:none; } .reel-bar{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .proof ul{ grid-template-columns:minmax(0,1fr); }
+  }
+  .on-lead #sound-float{ visibility:hidden; }
+
+  /* ---------- projects: the 3D models pick the project, the boxes below name it, the sheet shows it ---------- */
+  section.hero{ padding:26px 0 0; border-bottom:0; } .hero .divider{ margin:0; } .hero .divider .rule{ opacity:.6; }
+  .hero .wrap{ display:block; } #hud.browser{ position:relative; display:block; padding:0; background:none; box-shadow:none; }
+  #stage{ height:350px; }
+  .turn{ position:absolute; top:46%; width:46px; height:46px; font-size:18px; } #prev{ left:0; } #next{ right:0; }
+  .hud-foot{ position:absolute; right:0; bottom:12px; }
+  .hero + .wrap #projects{ margin-top:0; padding-top:0; }
+  .case{ flex-direction:column; } .case-in{ flex:1; display:flex; align-items:center; gap:10px; padding:10px; border-top:6px solid #4A4F57; box-shadow:inset 0 2px 0 #000; text-align:left; background:var(--panel); }
+  .case + .case .case-in{ margin-left:4px; } .case:hover .case-in{ border-color:#7A8088; } .case[aria-selected="true"] .case-in{ border-color:var(--accent); background:#33363C; }
+  .case .cover{ flex:none; width:58px; padding:0; } .case .box, .case[aria-selected="true"] .box, .case:hover .box, .case:focus-visible .box{ width:50px; margin-left:4px; transform:rotateY(16deg); }
+  .case .band, .case .spine b, .case .disc{ display:none; } .case .front img{ top:0; height:100%; }
+  .case .case-name{ flex:1; padding:0; border:0; background:none !important; box-shadow:none; }
+  .trust cite b{ display:block; font-size:17px; color:var(--accent); } .trust cite span{ font-weight:400; font-size:15px; color:var(--ink-soft); }
+  .hero .divider .rule{ display:none; }
+  .trust blockquote{ justify-content:flex-start; } .trust p{ flex:1; }
+  .trust cite{ display:flex; align-items:center; gap:14px; line-height:1.35; } .npc{ flex:none; width:84px; height:84px; image-rendering:pixelated; background:linear-gradient(#3B465C, #1B2130); border:3px solid #B9BCB9; border-right-color:#6E7274; border-bottom-color:#6E7274; }
+  .shelf{ align-items:stretch; } .case-in{ gap:12px; padding:14px 12px; }
+  .case .cover{ width:98px; perspective:700px; } .case .box, .case[aria-selected="true"] .box, .case:hover .box, .case:focus-visible .box{ width:84px; margin-left:12px; transform:rotateY(22deg); } .case:hover .box, .case[aria-selected="true"] .box{ transform:translateY(-4px) rotateY(10deg); }
+  @media (max-width:1000px){ .case-in{ flex-direction:column; text-align:center; } .case .cover{ width:98px; } }
+  @media (max-width:860px){ #stage{ height:260px; } .turn{ width:44px; height:44px; top:auto; bottom:10px; } .hud-foot{ top:6px; bottom:auto; } }
+  @media (max-width:640px){ .shelf{ overflow:visible; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; margin:0; padding:0; } .case + .case .case-in{ margin-left:0; } .case-in{ flex-direction:row; text-align:left; padding:10px; gap:10px; } .case .cover{ width:66px; } .case .box, .case[aria-selected="true"] .box, .case:hover .box{ width:56px; margin-left:8px; } .case:first-child .case-in{ justify-content:center; } .case:first-child .case-name{ flex:none; } .case:first-child{ grid-column:1 / -1; } }
+
+  /* wider screens: big boxes with the name as a caption, like games on a shelf */
+  @media (min-width:641px){
+    .case-in{ flex-direction:column; align-items:center; gap:12px; padding:18px 8px 12px; text-align:center; }
+    .case .cover{ width:min(100%,200px); perspective:900px; }
+    .case .box, .case:focus-visible .box{ width:64cqw; margin-left:18cqw; transform:rotateY(24deg); }
+    .case:hover .box, .case[aria-selected="true"] .box{ width:64cqw; margin-left:18cqw; transform:translateY(-6px) rotateY(12deg); }
+    .case .band{ display:block; } .case .spine b, .case .disc{ display:block; } .case .front img{ top:11cqw; height:calc(100% - 11cqw); }
+    .case .case-name{ flex:none; width:100%; font-size:14.5px; line-height:1.3; }
+  }
+  /* section title on a console menu plate, so it reads against the mist */
+  .hero .divider{ display:inline-flex; }
+  .hero .divider .label{ display:flex; align-items:center; gap:12px; padding:11px 20px 11px 14px; font-size:18px; color:var(--ink); background:linear-gradient(#263044, #141924); border:3px solid #B9BCB9; border-right-color:#6E7274; border-bottom-color:#6E7274; text-shadow:2px 2px 0 #000; }
+  .hero .divider .label::before{ content:""; width:12px; height:12px; background:var(--accent); box-shadow:inset 2px 2px 0 #FFF0A0, inset -2px -2px 0 #A38717; }
+
+  .hero .divider{ position:relative; z-index:1; } #hud.browser{ margin-top:-46px; }
+  @media (max-width:860px){ .hud-foot{ top:4px; } #stage{ height:270px; } }
+  @media (max-width:640px){ .hero .divider .label{ font-size:15px; gap:9px; padding:9px 13px 9px 10px; } #hud.browser{ margin-top:-42px; } .hud-foot{ top:2px; gap:5px; } }
+  @media (max-width:350px){ .hud-foot{ top:46px; } }
+
+  /* case backs: store links as buttons, one spine, no leftover game timer behind the MERCS INC title */
+  .sheet-link{ margin-top:18px; padding:11px 18px; color:#17181B; background:var(--pop); box-shadow:inset 2px 2px 0 rgba(255,255,255,.5), inset -2px -2px 0 rgba(0,0,0,.35); } .sheet-link:hover{ color:#17181B; text-decoration:none; filter:brightness(1.12); }
+  .inlay-spine:last-child{ display:none; }
+  #mercs-inc.on .inlay{ background-size:auto, auto 135%, auto; background-position:0 0, 50% 70%, 0 0; }
+  @media (max-width:640px){
+    /* five equal boxes, three over two */
+    .shelf{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px; } .case, .case:first-child{ flex:0 0 calc((100% - 8px) / 3); }
+    .case-in, .case:first-child .case-in{ flex-direction:column; justify-content:flex-start; text-align:center; padding:12px 4px 10px; gap:9px; }
+    .case .cover{ width:84px; } .case .box, .case[aria-selected="true"] .box, .case:hover .box{ width:66px; margin-left:11px; } .case .case-name, .case:first-child .case-name{ flex:none; width:100%; font-size:13.5px; line-height:1.25; }
+    /* gameplay straight after the headline */
+    .lead > .wrap{ gap:0; } .lead-copy{ display:contents; } .lead .eyebrow{ order:0; } .lead h1{ order:1; margin:12px 0 18px; } .reel{ order:2; margin-bottom:20px; } .lead .pitch{ order:3; } .lead-go{ order:4; }
+    /* the Projects section already has a sound button */
+    #sound-float{ display:none; }
+  }
+
+  /* phones: all five boxes in one row, the chosen game named on a bar below, like a character select */
+  .shelf-name, .shelf-name[hidden]{ display:none; }
+  @media (max-width:640px){
+    .shelf{ flex-wrap:nowrap; gap:3px; } .case, .case:first-child{ flex:1 1 0; }
+    .case-in, .case:first-child .case-in{ align-items:center; padding:12px 0 11px; min-height:0; } .case .cover{ width:100%; max-width:84px; }
+    .case .box, .case:hover .box, .case:focus-visible .box{ width:80%; margin-left:12%; transform:rotateY(18deg); } .case[aria-selected="true"] .box{ width:88%; margin-left:8%; transform:rotateY(8deg); }
+    .case .case-name, .case:first-child .case-name{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .shelf-name:not([hidden]){ display:block; margin:3px 0 0; padding:10px 12px; font:400 16px/1.3 var(--wide); text-align:center; color:var(--accent); background:linear-gradient(#263044, #141924); box-shadow:var(--bevel); }
+    .details.tabs .sheet{ margin-top:14px; }
+  }
+
+  @media (max-width:640px){ .tabs .sheet-title{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .shelf-name{ font-size:18px !important; padding:12px !important; color:var(--pop, var(--accent)) !important; } }
 </style>
 </head>
 <body>
 
 <header class="nav">
-  <div class="nav-inner">
+  <div class="nav-inner" data-nosnippet>
     <a class="nav-brand" href="#top" aria-label="Georgios Charonitakis, back to top"><img src="guacasoft-logo.png" alt="" width="25" height="28"><span class="nav-name">Georgios Charonitakis</span></a>
     <nav class="nav-links">
-      <a href="#projects">PROJECTS</a>
+      <a href="#games">PROJECTS</a>
       <a href="#feedback">FEEDBACK</a>
-      <a href="#skills">SKILLS</a>
       <a href="#work">WORK<span class="nav-long"> WITH ME</span></a>
-      <a href="#contact">CONTACT</a>
+      <a href="#skills">SKILLS</a>
+      <a class="nav-mail" href="mailto:charonitakis.giorgos@gmail.com?subject=Game%20project&amp;body=Engine%3A%20%0D%0ATeam%20size%3A%20%0D%0AGameplay%20problem%3A%20">EMAIL ME</a>
     </nav>
   </div>
 </header>
 
-<div class="boot" aria-hidden="true"><b>Georgios Charonitakis</b><span>Press any key to skip</span></div>
-<div id="loading" aria-hidden="true"><i class="disc"></i><span>Now loading</span></div>
 <div id="toast" role="status"></div>
 <main>
-  <section class="hero">
+  <section class="lead" id="top">
+    <div class="wrap">
+      <div class="lead-copy">
+        <p class="eyebrow">Georgios Charonitakis<br>Senior Gameplay Developer &amp; Technical Designer</p>
+        <h1>Gameplay systems, built inside your team</h1>
+        <p class="pitch">Combat and AI, progression, controls, UI and designer tools in Unity (C#) and Unreal Engine (Blueprints). 10+ years of experience, embedded in studio teams. I also design the gameplay I build.</p>
+        <div class="lead-go">
+          <a class="btn btn--primary" href="mailto:charonitakis.giorgos@gmail.com?subject=Game%20project&amp;body=Engine%3A%20%0D%0ATeam%20size%3A%20%0D%0AGameplay%20problem%3A%20">Email me about your project</a>
+          <a class="btn btn--plain" href="#games">See the work</a>
+          <a class="btn btn--plain" href="Georgios_Charonitakis_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        </div>
+      </div>
+      <div class="reel" role="group" aria-label="Gameplay from five projects">
+        <div class="reel-screen">
+          <video class="on" src="reel-expansion.mp4" poster="reel-expansion.jpg" width="1120" height="630" muted playsinline preload="auto" aria-label="Expansion Beyond gameplay: hostile creatures confront and attack the player"></video>
+          <video src="reel-mercs.mp4" poster="reel-mercs.jpg" width="1120" height="630" muted playsinline preload="none" aria-label="MERCS INC gameplay: a squad moves through a street and fights creatures in the desert"></video>
+          <video src="reel-dispozone.mp4" poster="reel-dispozone.jpg" width="1120" height="630" muted playsinline preload="none" aria-label="DispoZone: Waste Wars gameplay: a tank squad fights enemy units and an explosion blows a hole in the terrain"></video>
+          <video src="reel-destiny.mp4" poster="reel-destiny.jpg" width="1120" height="630" muted playsinline preload="none" aria-label="Destiny's Divide gameplay: hero and card abilities play out on the board"></video>
+          <video src="reel-savage.mp4" poster="reel-savage.jpg" width="1120" height="630" muted playsinline preload="none" aria-label="Savage: Road to Darkness gameplay: the player fights enemies in a 2D platform game"></video>
+        </div>
+        <div class="reel-bar">
+          <button type="button" aria-current="true"><b>Creature combat, AI</b><span>Expansion Beyond · Unity</span></button>
+          <button type="button" aria-current="false"><b>Squad AI and cover</b><span>MERCS INC · Unreal</span></button>
+          <button type="button" aria-current="false"><b>Weapons, voxel terrain</b><span>DispoZone · Unreal</span></button>
+          <button type="button" aria-current="false"><b>Card and hero abilities</b><span>Destiny's Divide · Unreal</span></button>
+          <button type="button" aria-current="false"><b>Combat, enemy AI</b><span>Savage · Unity</span></button>
+          <button type="button" class="key reel-pause">Pause</button>
+        </div>
+      </div>
+    </div>
+    <div class="proof"><ul class="wrap">
+      <li><b>100% Job Success</b> on Upwork</li>
+      <li><b>Close to three years or longer</b> on each of my longest engagements</li>
+      <li><b>Unity and Unreal Engine</b> releases on iOS and Steam Early Access</li>
+    </ul></div>
+  </section>
+
+  <section class="hero" id="games" aria-label="Projects">
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="wrap">
-      <div class="hero-copy">
-        <div class="eyebrow">Senior Gameplay Developer &amp; Technical Designer</div>
-        <h1 class="name">Georgios<br>Charonitakis</h1>
-        <p class="role">Unity &amp; Unreal Engine — Game Systems &amp; AI</p>
-        <p class="pitch">10+ years building the systems players actually touch — combat and AI, progression and economy, controls and vehicles, gameplay tools and UI — across live, Early Access and upcoming titles on PC and mobile. I also design the gameplay I build, including levels and balance. Founder of Guacasoft Ltd, delivering contract gameplay development to external studios.</p>
-        <ul class="menu">
-          <li><a href="mailto:charonitakis.giorgos@gmail.com">Email me</a></li>
-          <li><a href="Georgios_Charonitakis_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
-          <li><a href="https://www.upwork.com/freelancers/~01bbd0fe09ebf28932" target="_blank" rel="noopener">Upwork</a></li>
-          <li><a href="https://www.linkedin.com/in/georgios-charonitakis" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/GCharonitakis" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
-      </div>
-      <div class="browser" role="group" aria-label="Project browser">
+      <div class="divider"><span class="tick"></span><span class="rule"></span><h2 class="label">Projects</h2><span class="rule"></span><span class="tick"></span></div>
+      <div class="browser" id="hud" role="group" aria-label="Project models">
         <div id="stage"></div>
-        <div id="hud">
-          <div class="hud-top">
-            <button type="button" class="key" id="prev" aria-label="Previous project">◀</button>
-            <div id="slots"></div>
-            <button type="button" class="key" id="next" aria-label="Next project">▶</button>
-          </div>
-          <div class="hud-body" aria-live="polite">
-            <h2 class="hud-title"></h2>
-            <p class="hud-line"><span class="hud-facts"></span> · <span class="hud-date"></span></p>
-            <p class="hud-desc"></p>
-          </div>
-          <div class="hud-foot">
-            <a class="hud-open" href="#projects">Open project</a>
-            <button type="button" class="key sound" id="sound" aria-pressed="false" hidden>Sound: off</button>
-            <button type="button" class="key" id="scene-toggle" hidden>Pause</button>
-          </div>
+        <button type="button" class="key turn" id="prev" aria-label="Previous project">◀</button>
+        <button type="button" class="key turn" id="next" aria-label="Next project">▶</button>
+        <div class="hud-foot">
+          <button type="button" class="key sound" id="sound" aria-pressed="false" hidden>Sound: off</button>
+          <button type="button" class="key" id="scene-toggle" hidden>Pause</button>
         </div>
       </div>
     </div>
@@ -494,51 +614,52 @@
 
   <div class="wrap">
   <!-- PROJECTS -->
-  <section id="projects">
-    <div class="divider reveal"><span class="tick"></span><span class="rule"></span><h2 class="label">Projects</h2><span class="rule"></span><span class="tick"></span></div>
+  <section id="projects" aria-label="Project details">
     <!-- the shelf: plain links here, turned into tabs by shelf.js -->
     <div class="shelf reveal">
-      <a class="case" href="#expansion-beyond">
+      <a class="case" href="#expansion-beyond"><span class="case-in">
         <span class="cover" aria-hidden="true"><span class="box">
           <i class="disc"></i>
           <span class="spine"><b>Expansion Beyond</b></span>
           <span class="front"><span class="band">iOS</span><img src="expansion-cover.jpg" alt="" loading="lazy" decoding="async"></span>
         </span></span>
         <span class="case-name">Expansion Beyond</span>
-      </a>
-      <a class="case" href="#mercs-inc">
+      </span></a>
+      <a class="case" href="#mercs-inc"><span class="case-in">
         <span class="cover" aria-hidden="true"><span class="box">
           <i class="disc"></i>
           <span class="spine"><b>MERCS INC</b></span>
           <span class="front"><span class="band">PC</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814640/library_600x900.jpg" srcset="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814640/library_600x900.jpg 1x, https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814640/library_600x900_2x.jpg 2x" alt="" loading="lazy" decoding="async"></span>
         </span></span>
         <span class="case-name">MERCS INC</span>
-      </a>
-      <a class="case" href="#destinys-divide">
+      </span></a>
+      <a class="case" href="#destinys-divide"><span class="case-in">
         <span class="cover" aria-hidden="true"><span class="box">
           <i class="disc"></i>
           <span class="spine"><b>Destiny's Divide</b></span>
           <span class="front"><span class="band">PC</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1553390/library_600x900.jpg" srcset="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1553390/library_600x900.jpg 1x, https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1553390/library_600x900_2x.jpg 2x" alt="" loading="lazy" decoding="async"></span>
         </span></span>
         <span class="case-name">Destiny's Divide</span>
-      </a>
-      <a class="case" href="#dispozone">
+      </span></a>
+      <a class="case" href="#dispozone"><span class="case-in">
         <span class="cover" aria-hidden="true"><span class="box">
           <i class="disc"></i>
           <span class="spine"><b>DispoZone: Waste Wars</b></span>
           <span class="front"><span class="band">PC prototype</span><img src="dispozone-cover.jpg" alt="" loading="lazy" decoding="async"></span>
         </span></span>
         <span class="case-name">DispoZone: Waste Wars</span>
-      </a>
-      <a class="case" href="#savage">
+      </span></a>
+      <a class="case" href="#savage"><span class="case-in">
         <span class="cover" aria-hidden="true"><span class="box">
           <i class="disc"></i>
           <span class="spine"><b>Savage: Road to Darkness</b></span>
           <span class="front"><span class="band">Unreleased</span><img src="savage-cover.jpg" alt="" loading="lazy" decoding="async"></span>
         </span></span>
         <span class="case-name">Savage: Road to Darkness</span>
-      </a>
+      </span></a>
     </div>
+
+    <p class="shelf-name" aria-hidden="true" hidden></p>
 
     <div class="details">
     <!-- Expansion Beyond -->
@@ -558,7 +679,7 @@
             <li>Implemented player controls, plus UI, sound and animation setup</li>
             <li>Did a lot of the level design, and designed how the parallax works</li>
           </ul>
-          <a class="sheet-link" href="https://apps.apple.com/us/app/expansion-beyond/id6759971613" target="_blank" rel="noopener">→ view on App Store</a>
+          <a class="sheet-link" href="https://apps.apple.com/us/app/expansion-beyond/id6759971613" target="_blank" rel="noopener">View on the App Store ↗</a>
         </div>
         <div class="stills">
           <a class="still" href="expansion-1.jpg"><img src="expansion-1.jpg" alt="Expansion Beyond: the player faces a clawed alien predator in a swamp" width="960" height="540" loading="lazy" decoding="async"></a>
@@ -594,7 +715,7 @@
             <li>Profiled and optimized core gameplay code for a 3D top-down tactical RTS</li>
             <li>Built the in-game economy; helped with VFX/SFX integration</li>
           </ul>
-          <a class="sheet-link" href="https://store.steampowered.com/app/2814640/MERCS_INC/" target="_blank" rel="noopener">→ view on Steam</a>
+          <a class="sheet-link" href="https://store.steampowered.com/app/2814640/MERCS_INC/" target="_blank" rel="noopener">View on Steam ↗</a>
         </div>
         <div class="stills">
           <a class="still" href="mercs-1.jpg"><img src="mercs-1.jpg" alt="MERCS INC: a mercenary squad fighting around an explosion in a dark warehouse" width="960" height="540" loading="lazy" decoding="async"></a>
@@ -629,7 +750,7 @@
             <li>UI framework for deckbuilding, match flow, and progression screens</li>
             <li>Internal gameplay tools to support rapid balance iteration across 11 heroes</li>
           </ul>
-          <a class="sheet-link" href="https://store.steampowered.com/app/1553390/Destinys_Divide/" target="_blank" rel="noopener">→ view on Steam</a>
+          <a class="sheet-link" href="https://store.steampowered.com/app/1553390/Destinys_Divide/" target="_blank" rel="noopener">View on Steam ↗</a>
         </div>
         <div class="stills">
           <a class="still" href="destiny-1.jpg"><img src="destiny-1.jpg" alt="Destiny's Divide: a match on a stone board with a nature ability growing over the cards" width="960" height="540" loading="lazy" decoding="async"></a>
@@ -688,7 +809,13 @@
           <button type="button" class="yt-facade" data-id="iJvuHZIDgfI" data-title="Savage: Road to Darkness trailer" aria-label="Play Savage: Road to Darkness trailer"><img src="https://i.ytimg.com/vi/iJvuHZIDgfI/hqdefault.jpg" srcset="https://i.ytimg.com/vi/iJvuHZIDgfI/mqdefault.jpg 320w, https://i.ytimg.com/vi/iJvuHZIDgfI/hqdefault.jpg 480w, https://i.ytimg.com/vi/iJvuHZIDgfI/sddefault.jpg 640w" sizes="(max-width:640px) calc(100vw - 90px), 520px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
         </div>
         <div class="blurb">
-          <p class="sheet-desc">Early credit — contributed combat/AI logic and core gameplay systems development. Development halted pre-launch due to budget constraints.</p>
+          <p class="sheet-desc">2D adventure platformer with hand-drawn animation. Development was halted before launch due to budget.</p>
+          <ul class="sheet-notes">
+            <li>Combat, enemy AI and core gameplay systems</li>
+            <li>Player controls</li>
+            <li>Prototyped and built all UI features</li>
+            <li>Implemented all 2D animations with TexturePacker</li>
+          </ul>
         </div>
         <div class="stills">
           <a class="still" href="savage-1.jpg"><img src="savage-1.jpg" alt="Savage: Road to Darkness: the crocodile hero slashing flying enemies in a purple night forest" width="960" height="540" loading="lazy" decoding="async"></a>
@@ -713,18 +840,20 @@
   <section id="feedback">
     <div class="divider reveal"><span class="tick"></span><span class="rule"></span><h2 class="label">Client feedback</h2><span class="rule"></span><span class="tick"></span></div>
     <p class="section-note reveal">From client reviews on Upwork and LinkedIn · <a href="https://www.upwork.com/freelancers/~01bbd0fe09ebf28932" target="_blank" rel="noopener">read more on Upwork ↗</a></p>
+    <div class="trust">
+      <blockquote><p>"We've been working together for a few years without any problems. He always completed his work in time and with great quality."</p><cite><canvas class="npc" data-npc="client4" width="112" height="112" aria-hidden="true"></canvas><span class="who"><b>Fobia</b><span>Studio behind Destiny's Divide · Upwork review, 2023</span></span></cite></blockquote>
+      <blockquote><p>"No matter the problem, Giorgos always found a solution. His communication is very clear, throughout the project we didn't have a single situation of miscommunication."</p><cite><canvas class="npc" data-npc="client0" width="112" height="112" aria-hidden="true"></canvas><span class="who"><b>Carlos Silva, Expansion Games</b><span>Expansion Beyond · Upwork review, 2023</span></span></cite></blockquote>
+      <blockquote><p>"George started on the project immediately, had amazing communication throughout and finished the project in a short amount of time."</p><cite><canvas class="npc" data-npc="client5" width="112" height="112" aria-hidden="true"></canvas><span class="who"><b>Client, Unreal Engine project</b><span>Upwork review, 2021</span></span></cite></blockquote>
+    </div>
+    <details class="more"><summary class="key">Read more reviews</summary>
     <div class="quotes">
       <blockquote class="quote reveal">
         <p>"His combination of creativity, flexibility and ease with ambiguity is exactly what it takes to go from zero to one."</p>
-        <cite>— Client, Expansion Beyond</cite>
+        <cite>— Carlos Silva, Expansion Games</cite>
       </blockquote>
       <blockquote class="quote reveal">
         <p>"Giorgos combines expertise in Unity with clear communication and a great attitude."</p>
-        <cite>— Client, Expansion Beyond</cite>
-      </blockquote>
-      <blockquote class="quote reveal">
-        <p>"Extremely happy with Georgios, would highly recommend to anyone. We've been working together for a few years without any problems. He always completed his work in time and with great quality."</p>
-        <cite>— Client, Destiny's Divide</cite>
+        <cite>— Carlos Silva, Expansion Games</cite>
       </blockquote>
       <blockquote class="quote reveal">
         <p>"It's a pleasure working with Georgios. He's very experienced in Unity and mobile game development, communicates clearly and always finds a solution for every problem."</p>
@@ -738,10 +867,53 @@
         <p>"Georgios helped me solve a few issues with a complex mobile game developed in Unity. Giorgos stands out for his ability to communicate (impeccable, clear English), results orientation (all issues were solved within a couple of days) and experience with Unity (he immediately understood how our project was structured and what components needed changing). I had a great experience and will certainly hire Georgios again."</p>
         <cite>— Repeat client, Unity mobile game bug fixing</cite>
       </blockquote>
-      <blockquote class="quote reveal">
-        <p>"Would rate 10 stars if I could :) George started on the project immediately, had amazing communication throughout and finished the project in a short amount of time. He kept me updated, helped with troubleshooting (which was beyond the scope of the project) and sent video examples to help me navigate the software. Looking forward to working with him again!"</p>
-        <cite>— Client, Unreal Engine project</cite>
-      </blockquote>
+    </div>
+    </details>
+  </section>
+
+  <!-- WORK WITH ME -->
+  <section id="work">
+    <div class="divider reveal"><span class="tick"></span><span class="rule"></span><h2 class="label">Work with me</h2><span class="rule"></span><span class="tick"></span></div>
+    <div class="brief reveal">
+      <div class="brief-goals">
+        <h3>What I take on</h3>
+        <ul>
+          <li>Combat and AI</li>
+          <li>Progression systems</li>
+          <li>Player and vehicle controls (2D/3D)</li>
+          <li>RTS-style unit commands</li>
+          <li>Placement and building systems</li>
+          <li>Technical design, level design and balance tuning</li>
+          <li>Gameplay UI frameworks and gameplay tools</li>
+          <li>UI/SFX/VFX integration</li>
+        </ul>
+        <p>In Unity (C#) and Unreal Engine (Blueprints).</p>
+      </div>
+      <div class="brief-team">
+        <h3>On your team</h3>
+        <ul>
+          <li>I work in your Git or Perforce setup and follow your process</li>
+          <li>I prototype features, fix bugs across the codebase and help prepare releases</li>
+          <li>I build tools so designers can iterate without waiting on code</li>
+        </ul>
+      </div>
+      <div class="brief-view"><canvas id="brief-map" aria-hidden="true"></canvas><p>Location: <b>Remote</b></p></div>
+      <div>
+        <h3>Who it suits</h3>
+        <p>Indie and mid-size studios with a game in production or already live, who need someone embedded in the team.</p>
+      </div>
+      <div>
+        <h3>Engagement</h3>
+        <p>Hourly, working inside your team and its process, usually for 3 months or more. Rates on request.</p>
+      </div>
+      <div>
+        <h3>How to start</h3>
+        <p>Email me the engine, the team size and the gameplay problem. I'll tell you honestly whether I'm the right fit.</p>
+      </div>
+      <div class="brief-go">
+        <a class="btn btn--primary" href="mailto:charonitakis.giorgos@gmail.com?subject=Game%20project&amp;body=Engine%3A%20%0D%0ATeam%20size%3A%20%0D%0AGameplay%20problem%3A%20">Email me</a>
+        <p>Opens an email with those three questions ready to fill in.</p>
+      </div>
     </div>
   </section>
 
@@ -776,44 +948,6 @@
       <div class="spec-row">
         <div class="spec-key">Tools &amp; Practices</div>
         <div class="spec-val"><span class="chip">Git</span><span class="chip">Perforce</span><span class="chip">DOTween</span><span class="chip">TexturePacker</span><span class="chip">ECS / DOTS</span><span class="chip">MVP architecture</span><span class="chip">Unity Profiler</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK WITH ME -->
-  <section id="work">
-    <div class="divider reveal"><span class="tick"></span><span class="rule"></span><h2 class="label">Work with me</h2><span class="rule"></span><span class="tick"></span></div>
-    <div class="brief reveal">
-      <div class="brief-goals">
-        <h3>What I take on</h3>
-        <ul>
-          <li>Technical design, level design and balance tuning</li>
-          <li>Combat and AI</li>
-          <li>Progression systems</li>
-          <li>Player and vehicle controls (2D/3D)</li>
-          <li>RTS-style unit commands</li>
-          <li>Placement and building systems</li>
-          <li>Gameplay UI frameworks and gameplay tools</li>
-          <li>UI/SFX/VFX integration</li>
-        </ul>
-        <p>In Unity (C#) and Unreal Engine (Blueprints).</p>
-      </div>
-      <div class="brief-view"><canvas id="brief-map" aria-hidden="true"></canvas><p>Location: <b>Remote</b></p></div>
-      <div>
-        <h3>Who it suits</h3>
-        <p>Indie and mid-size studios with a game in production or already live, who need someone embedded in the team.</p>
-      </div>
-      <div>
-        <h3>Engagement</h3>
-        <p>Hourly, working inside your team and its process, usually for 3 months or more. Rates on request.</p>
-      </div>
-      <div>
-        <h3>How to start</h3>
-        <p>Email me the engine, the team size and the gameplay problem. I'll tell you honestly whether I'm the right fit.</p>
-      </div>
-      <div class="brief-go">
-        <a class="btn btn--primary" href="mailto:charonitakis.giorgos@gmail.com?subject=Game%20project&amp;body=Engine%3A%20%0D%0ATeam%20size%3A%20%0D%0AGameplay%20problem%3A%20">Email me</a>
-        <p>Opens an email with those three questions ready to fill in.</p>
       </div>
     </div>
   </section>
@@ -871,5 +1005,10 @@
   });
 </script>
 
+<script src="reel.js"></script>
+<script>
+  // the floating sound button stays away while the first screen is showing
+  new IntersectionObserver(([e]) => document.body.classList.toggle('on-lead', e.isIntersecting)).observe(document.querySelector('.lead'));
+</script>
 </body>
 </html>

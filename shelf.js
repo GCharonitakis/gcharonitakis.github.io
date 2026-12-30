@@ -15,6 +15,7 @@
     ids.push(id); tabs.push(tab); panels.push(panel);
   });
   details.classList.add('tabs');
+  const plate = section.querySelector('.shelf-name'); plate.hidden = false;   // phones: names the chosen game under the boxes
 
   let current = -1;
   const linked = () => ids.indexOf(location.hash.slice(1));   // the project named in the address, or -1
@@ -26,10 +27,10 @@
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
     panels.forEach((p, k) => { p.classList.toggle('on', k === i); });
     current = i;
+    plate.textContent = tabs[i].querySelector('.case-name').textContent;
+    plate.style.setProperty('--pop', getComputedStyle(panels[i]).getPropertyValue('--pop'));
+    if (window.turnModels) window.turnModels(i);
     if (refocus) tabs[i].focus({ preventScroll: true });
-    // bring the case into view by moving the shelf only, never the page
-    const t = tabs[i].getBoundingClientRect(), s = shelf.getBoundingClientRect();
-    shelf.scrollBy({ left: t.left + t.width / 2 - s.left - s.width / 2, behavior: old && !calm.matches ? 'smooth' : 'instant' });
   }
   const reveal = behavior => { shelf.classList.add('in'); section.scrollIntoView({ behavior }); };
 
@@ -44,7 +45,8 @@
   function open(i, behavior) {
     address(i); select(i); reveal(behavior); tabs[i].focus({ preventScroll: true });
   }
-  window.openProject = id => open(ids.indexOf(id), 'instant');   // the hero carousel, behind its loading screen
+  window.showProject = i => { address(i, true); select(i); };   // hero.js, when a 3D model is chosen
+  window.projectShown = () => current;
 
   tabs.forEach((tab, i) => tab.addEventListener('click', () => { address(i); select(i); }));
   shelf.addEventListener('keydown', e => {

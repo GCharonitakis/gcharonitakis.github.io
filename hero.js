@@ -8,42 +8,20 @@
   const IDS = ['expansion-beyond', 'mercs-inc', 'destinys-divide', 'dispozone', 'savage'];
   const COUNT = IDS.length, STEP = Math.PI * 2 / COUNT;
 
-  /* ---------- project details, read from the project cards further down the page ---------- */
-  const text = (el, sel) => { const n = el.querySelector(sel); return n ? n.textContent.trim() : ''; };
-  const projects = IDS.map(id => {
-    const el = document.getElementById(id), spec = {};
-    el.querySelectorAll('.spec').forEach(s => { const b = s.querySelector('b'); spec[s.firstChild.textContent.trim()] = b.textContent; });
-    return {
-      id, title: el.querySelector('.sheet-title').firstChild.textContent.trim(), date: text(el, '.sheet-meta'),
-      facts: [spec.ENGINE, spec.PLATFORM || spec.STATUS].filter(Boolean).join(' · '),
-      desc: text(el, '.sheet-desc') || text(el, '.sheet-notes li')
-    };
-  });
-  const slots = document.getElementById('slots');
-  projects.forEach((p, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.textContent = i + 1; b.setAttribute('aria-label', p.title);
-    b.addEventListener('click', () => select(i));
-    slots.append(b);
-  });
-
   const sfx = name => window.sfx && window.sfx(name);
+  // the mist takes on the colour of the chosen game
+  const MOODS = [[0.98, 0.7, 0.95], [1.1, 0.84, 0.62], [1.06, 0.66, 0.62], [0.66, 0.98, 0.66], [0.56, 0.95, 0.98]];
+  let mood = MOODS[0].slice();
   let target = 0, cur = 0, kick = 0;
   const mod = n => ((n % COUNT) + COUNT) % COUNT;
-  function select(i) {                        // go the short way round
+  function turn(i) {                          // go the short way round
     let d = mod(i - target); if (d > COUNT / 2) d -= COUNT;
-    if (d) { target += d; kick = 1; sfx('move'); }
-    show(); if (!playing) { cur = target; kick = 0; draw(); }
+    if (d) { target += d; kick = 1; }
+    if (!playing) { cur = target; kick = 0; mood = MOODS[mod(target)].slice(); draw(); }
   }
-  function show() {
-    const k = mod(target), p = projects[k];
-    hud.querySelector('.hud-title').textContent = p.title;
-    hud.querySelector('.hud-facts').textContent = p.facts;
-    hud.querySelector('.hud-date').textContent = p.date;
-    hud.querySelector('.hud-desc').textContent = p.desc;
-    hud.querySelector('.hud-open').href = '#' + p.id;
-    [...slots.children].forEach((b, i) => b.setAttribute('aria-current', i === k));
-  }
+  // the models, the boxes and the details always show the same project
+  function select(i) { if (i !== mod(target)) sfx('move'); turn(i); window.showProject(i); }
+  window.turnModels = turn;                   // called by shelf.js when a box is chosen
   document.getElementById('prev').addEventListener('click', () => select(mod(target - 1)));
   document.getElementById('next').addEventListener('click', () => select(mod(target + 1)));
   document.querySelector('.browser').addEventListener('keydown', e => {
@@ -57,7 +35,7 @@
   let draw = () => {};
 
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
-  if (!gl) { stage.hidden = true; show(); return; }   // the menu still works without the 3D
+  if (!gl) { stage.hidden = true; return; }   // the boxes still work without the 3D
 
   const LP = window.lowpoly, mesh = LP.mesh;
 
@@ -173,7 +151,7 @@
 
   /* ---------- shaders ---------- */
   const COMMON = `precision highp float;
-    uniform vec2 uCentre; uniform float uRadius, uTime;
+    uniform vec2 uCentre; uniform float uRadius, uTime; uniform vec3 uMood;
     float b2(vec2 a){ a = floor(a); return fract(a.x / 2. + a.y * a.y * .75); }
     float bayer(vec2 a){ return b2(.5 * a) * .25 + b2(a); }
     vec3 mist(vec2 p){
@@ -181,7 +159,7 @@
       float n = sin(q.x * 3.1 + uTime * .21 + sin(q.y * 4. - uTime * .13)) * sin(q.y * 5.3 - uTime * .17 + q.x * 1.7);
       float d = length(q * vec2(.85, 1.)) + n * .07;
       vec3 c = mix(vec3(.72, .74, .71), vec3(.36, .39, .42), smoothstep(0., .75, d));
-      return mix(c, vec3(.075, .08, .095), smoothstep(.55, 1.45, d));
+      return mix(c * uMood, vec3(.075, .08, .095), smoothstep(.55, 1.45, d));
     }
     vec4 show(vec3 c){ return vec4(floor(clamp(c, 0., 1.) * 31. + bayer(gl_FragCoord.xy)) / 31., 1.); }`;
   const program = (v, f) => LP.program(gl, v, f);
@@ -243,19 +221,19 @@
   }
   const clamp01 = v => Math.max(0, Math.min(1, v)), ease = t => 1 - (1 - t) ** 3;
   const root = document.documentElement;
-  let boot = playing && root.classList.contains('booting') ? 0 : 1, zoom = 0, zooming = false;
+  let boot = playing && root.classList.contains('booting') ? 0 : 1;
   let camX = 0, look = 0, pointer = 0, spots = [];
   draw = () => {
     if (!W) return;
     gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT);
     const centre = [box.x, H - box.y], radius = box.h * 1.25;
     gl.useProgram(back.p);
-    gl.uniform2fv(back.u.uCentre, centre); gl.uniform1f(back.u.uRadius, radius); gl.uniform1f(back.u.uTime, time);
+    gl.uniform2fv(back.u.uCentre, centre); gl.uniform1f(back.u.uRadius, radius); gl.uniform1f(back.u.uTime, time); gl.uniform3fv(back.u.uMood, mood);
     gl.depthMask(false); render(screen); gl.depthMask(true);
 
-    const u = solid.u, focal = FOCAL * (1 + zoom * zoom * 2.2), sunk = 1 - ease(boot), cam = [camX, 2.25, 7.3 + sunk * 3], fx = focal * box.h / W, fy = focal * box.h / H, ox = centre[0] / W * 2 - 1, oy = centre[1] / H * 2 - 1;
+    const u = solid.u, focal = FOCAL, sunk = 1 - ease(boot), cam = [camX, 2.25, 7.3 + sunk * 3], fx = focal * box.h / W, fy = focal * box.h / H, ox = centre[0] / W * 2 - 1, oy = centre[1] / H * 2 - 1;
     gl.useProgram(solid.p);
-    gl.uniform2fv(u.uCentre, centre); gl.uniform1f(u.uRadius, radius); gl.uniform1f(u.uTime, time);
+    gl.uniform2fv(u.uCentre, centre); gl.uniform1f(u.uRadius, radius); gl.uniform1f(u.uTime, time); gl.uniform3fv(u.uMood, mood);
     gl.uniform3fv(u.uCam, cam); gl.uniform2f(u.uPitch, Math.cos(PITCH), Math.sin(PITCH)); gl.uniform2f(u.uRes, W, H); gl.uniform4f(u.uFit, fx, fy, ox, oy);
     const put = (m, pos, angle, size, glow, fog) => {
       gl.uniform3fv(u.uPos, pos); gl.uniform2f(u.uTurn, Math.cos(angle), Math.sin(angle)); gl.uniform1f(u.uScale, size); gl.uniform1f(u.uGlow, glow); gl.uniform1f(u.uFog, fog); render(m);
@@ -279,8 +257,9 @@
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now; time += dt;
     cur += (target - cur) * Math.min(1, dt * 6); if (Math.abs(target - cur) < 0.002) cur = target;
+    MOODS[mod(target)].forEach((v, i) => { mood[i] += (v - mood[i]) * Math.min(1, dt * 3); });
     kick = Math.max(0, kick - dt * 1.1); look += (pointer - look) * Math.min(1, dt * 3);
-    boot = Math.min(1, boot + dt / 2.1); zoom = zooming ? Math.min(1, zoom + dt * 2.4) : 0;
+    boot = Math.min(1, boot + dt / 2.1);
     camX = Math.sin(time * 0.23) * 0.25 + look * 0.45;
     draw(); raf = requestAnimationFrame(frame);
   }
@@ -304,7 +283,7 @@
   stage.addEventListener('pointermove', e => { stage.style.cursor = hit(e) ? 'pointer' : ''; });
   stage.addEventListener('click', e => {
     const s = hit(e); if (!s) return;
-    if (s.i === mod(target)) open(IDS[s.i]); else select(s.i);
+    select(s.i);
   });
   hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pointer = e.clientX / innerWidth * 2 - 1; });
   hero.addEventListener('pointerleave', () => { pointer = 0; });
@@ -314,21 +293,6 @@
     ['keydown', 'pointerdown', 'wheel'].forEach(n => addEventListener(n, skip, { passive: true }));
     setTimeout(skip, 2700);
   }
-
-  /* ---------- opening a project: push in on the model, then a short disc-loading screen ---------- */
-  const loading = document.getElementById('loading');
-  function open(id) {
-    const go = () => window.openProject(id);   // shelf.js
-    if (!playing) { go(); return; }
-    if (zooming) return;
-    zooming = true; sfx('open'); loading.className = 'on';
-    setTimeout(() => { go(); zooming = false; loading.className = 'off'; }, 1150);
-    setTimeout(() => { loading.className = ''; }, 1500);
-  }
-  hud.querySelector('.hud-open').addEventListener('click', e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault(); open(IDS[mod(target)]);
-  });
 
   /* ---------- cheat code: the classic on a keyboard, or the arrow buttons: left left right right left right ---------- */
   const CODES = ['ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a', '< < > > < >'];
@@ -344,5 +308,5 @@
   addEventListener('keydown', e => press(e.key.length === 1 ? e.key.toLowerCase() : e.key));
   document.getElementById('prev').addEventListener('click', () => press('<'));
   document.getElementById('next').addEventListener('click', () => press('>'));
-  show();
+  turn(window.projectShown()); cur = target; kick = 0;
 })();
