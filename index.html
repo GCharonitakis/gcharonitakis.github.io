@@ -718,6 +718,12 @@
   .reel-bar button:not(.key):hover, .reel-bar button[aria-current="true"]:not(.key){ background:linear-gradient(#34425F, #1E273A); } .reel-bar button[aria-current="true"]:not(.key){ border-top-color:var(--accent); }
   .shelf{ background:linear-gradient(#1D2434, #121620); border-top:2px solid #56627E; box-shadow:none; }
   @media (max-width:640px){ .proof li + li{ border-left:2px solid #56627E; } }
+  /* phones: a compact "View project" beside the facts; a larger "Close" everywhere */
+  @media (max-width:860px){ .console:not(.viewing) .pick{ grid-template-columns:minmax(0,1fr) auto; align-items:center; } .console:not(.viewing) .pick-name{ grid-column:1 / -1; } .console:not(.viewing) .pick p{ padding-left:10px; text-align:left; } .pick > .btn{ justify-self:end; padding:10px 18px; font-size:16px; } }
+  .shut{ height:46px; padding:0 20px; font-size:18.5px; } .shut::before{ width:17px; height:17px; margin-right:10px; } .casebox .sheet-desc{ padding-right:138px; }
+  @media (max-width:860px){ .casebox{ padding-top:66px; } .casebox .sheet-desc{ padding-right:0; } }
+  #expansion-beyond .yt-facade img{ object-position:24% 50%; } @media (max-width:640px){ .yt-play{ width:60px; height:60px; } }
+  .section-note a{ text-decoration:underline; text-underline-offset:3px; }
 </style>
 </head>
 <body>
@@ -844,7 +850,7 @@
     <div class="sheet" id="expansion-beyond">
       <span class="inlay-spine" aria-hidden="true">Expansion Beyond</span>
       <div class="inlay">
-        <h3 class="sheet-title">Expansion Beyond</h3>
+        <h2 class="sheet-title">Expansion Beyond</h2>
         <div class="video-frame">
           <button type="button" class="yt-facade" data-id="U0Aj2vPXBTs" data-title="Expansion Beyond trailer" aria-label="Play Expansion Beyond trailer"><img src="expansion-trailer.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
         </div>
@@ -881,7 +887,7 @@
     <div class="sheet" id="mercs-inc">
       <span class="inlay-spine" aria-hidden="true">MERCS INC</span>
       <div class="inlay">
-        <h3 class="sheet-title">MERCS INC</h3>
+        <h2 class="sheet-title">MERCS INC</h2>
         <div class="video-frame">
           <button type="button" class="yt-facade" data-id="d28b-Rh8AxA" data-title="MERCS INC trailer" aria-label="Play MERCS INC trailer"><img src="mercs-trailer.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
         </div>
@@ -917,7 +923,7 @@
     <div class="sheet" id="destinys-divide">
       <span class="inlay-spine" aria-hidden="true">Destiny's Divide</span>
       <div class="inlay">
-        <h3 class="sheet-title">Destiny's Divide</h3>
+        <h2 class="sheet-title">Destiny's Divide</h2>
         <div class="video-frame">
           <button type="button" class="yt-facade" data-id="pgTeatIXem8" data-title="Destiny's Divide trailer" aria-label="Play Destiny's Divide trailer"><img src="https://i.ytimg.com/vi/pgTeatIXem8/hqdefault.jpg" srcset="https://i.ytimg.com/vi/pgTeatIXem8/mqdefault.jpg 320w, https://i.ytimg.com/vi/pgTeatIXem8/hqdefault.jpg 480w, https://i.ytimg.com/vi/pgTeatIXem8/sddefault.jpg 640w, https://i.ytimg.com/vi/pgTeatIXem8/maxresdefault.jpg 1280w" sizes="(max-width:640px) calc(100vw - 90px), 520px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
         </div>
@@ -952,7 +958,7 @@
     <div class="sheet" id="dispozone">
       <span class="inlay-spine" aria-hidden="true">DispoZone: Waste Wars</span>
       <div class="inlay">
-        <h3 class="sheet-title">DispoZone: Waste Wars</h3>
+        <h2 class="sheet-title">DispoZone: Waste Wars</h2>
         <div class="video-frame">
           <button type="button" class="yt-facade" data-src="dispozone-trailer.mp4" data-title="DispoZone: Waste Wars trailer" aria-label="Play DispoZone: Waste Wars trailer"><img src="dispozone-trailer.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
         </div>
@@ -985,7 +991,7 @@
     <div class="sheet" id="savage">
       <span class="inlay-spine" aria-hidden="true">Savage: Road to Darkness</span>
       <div class="inlay">
-        <h3 class="sheet-title">Savage: Road to Darkness <span class="badge">Unreleased</span></h3>
+        <h2 class="sheet-title">Savage: Road to Darkness <span class="badge">Unreleased</span></h2>
         <div class="video-frame">
           <button type="button" class="yt-facade" data-id="iJvuHZIDgfI" data-title="Savage: Road to Darkness trailer" aria-label="Play Savage: Road to Darkness trailer"><img src="https://i.ytimg.com/vi/iJvuHZIDgfI/hqdefault.jpg" srcset="https://i.ytimg.com/vi/iJvuHZIDgfI/mqdefault.jpg 320w, https://i.ytimg.com/vi/iJvuHZIDgfI/hqdefault.jpg 480w, https://i.ytimg.com/vi/iJvuHZIDgfI/sddefault.jpg 640w" sizes="(max-width:640px) calc(100vw - 90px), 520px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
         </div>
