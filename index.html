@@ -540,6 +540,44 @@
   }
 
   @media (max-width:640px){ .tabs .sheet-title{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .shelf-name{ font-size:18px !important; padding:12px !important; color:var(--pop, var(--accent)) !important; } }
+
+  /* ---------- larger screens: use the space, bigger gameplay and models ---------- */
+  @media (min-width:1360px){ :root{ --maxw:1280px; } }
+  @media (min-width:1600px){ :root{ --maxw:1480px; } }
+  @media (min-width:861px){
+    .lead{ padding-top:32px; } .lead > .wrap{ grid-template-columns:minmax(0,4fr) minmax(0,7fr); }
+    #stage{ height:clamp(360px, 52vh, 560px); }
+    /* arrows stand next to the models, not at the far edges */
+    #prev{ left:max(0px, calc(50% - 440px)); } #next{ right:max(0px, calc(50% - 440px)); }
+  }
+  @media (min-width:861px){ .lead h1{ font-size:clamp(28px, 2.35vw, 45px); } }
+  @media (min-width:1360px){ .lead .pitch{ font-size:19px; } .lead-go .btn{ font-size:18px; padding:14px 20px; } .lead-go .btn--primary{ font-size:20px; } .reel-bar button:not(.key){ font-size:16px; } .reel-bar span{ font-size:15px; } .lead .eyebrow{ font-size:16.5px; } }
+  /* proof: a status bar the same width as everything else */
+  .proof{ margin-top:28px; padding-bottom:36px; background:none; color:var(--ink); }
+  .proof ul{ padding-block:0; gap:0; }
+  .proof li{ position:relative; padding:16px 20px 17px 46px; background:linear-gradient(#263044, #141924); border:3px solid #B9BCB9; border-right-color:#6E7274; border-bottom-color:#6E7274; color:#C9CDD2; }
+  .proof li + li{ border-left:0; }
+  .proof li::before{ content:""; position:absolute; left:18px; top:23px; width:13px; height:13px; background:var(--accent); box-shadow:inset 2px 2px 0 #FFF0A0, inset -2px -2px 0 #A38717; }
+  .proof b{ color:var(--accent); }
+  @media (max-width:640px){ .proof li + li{ border-left:3px solid #B9BCB9; border-top:0; } }
+
+  /* larger screens: similar picture sizes in every case, so none is left with an empty gap */
+  @media (min-width:1360px){ #projects .sheet{ --screen:1.2fr; } #projects #dispozone{ --screen:.86fr; } }
+  @media (min-width:1600px){ .sheet-desc{ font-size:19px; } .sheet-notes li{ font-size:17px; } }
+
+  /* ---------- one title plate for every section, a Continue screen at the end, console-coloured details ---------- */
+  .divider{ align-items:center; gap:16px; } .divider .label{ display:flex; align-items:center; gap:12px; padding:11px 20px 11px 14px; font-size:18px; color:var(--ink); background:linear-gradient(#263044, #141924); border:3px solid #B9BCB9; border-right-color:#6E7274; border-bottom-color:#6E7274; text-shadow:2px 2px 0 #000; white-space:nowrap; }
+  .divider .label::before{ content:""; width:12px; height:12px; background:var(--accent); box-shadow:inset 2px 2px 0 #FFF0A0, inset -2px -2px 0 #A38717; }
+  @media (max-width:640px){ .divider .label{ font-size:15px; gap:9px; padding:9px 13px 9px 10px; } }
+  .nav-links a[aria-current="true"]{ color:var(--accent); }
+  .continue{ margin-top:80px; padding:44px 24px 46px; text-align:center; background:radial-gradient(ellipse at 50% 0, #34405A, #141924 70%); border:3px solid #B9BCB9; border-right-color:#6E7274; border-bottom-color:#6E7274; }
+  .continue h2{ margin:0 0 10px; font:400 clamp(26px,3vw,40px)/1.2 var(--wide); letter-spacing:-0.02em; text-shadow:2px 2px 0 #000; } .continue p{ margin:0 auto 24px; max-width:52ch; font-size:18px; line-height:1.5; color:#C9CDD2; }
+  .continue-go{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; } .continue-go .btn{ min-width:210px; padding:14px 22px; font-size:18px; flex:0 1 auto; }
+  @media (max-width:640px){ .continue{ margin-top:60px; padding:32px 16px 34px; } .continue-go .btn{ flex:1 0 100%; } }
+  .continue + footer{ margin-top:44px; }
+  @media (max-width:350px){ .nav-links a[href="#skills"]{ display:none; } }
+  ::selection{ background:var(--accent); color:#17181B; }
+  html{ scrollbar-color:#8A8F93 #17181B; }
 </style>
 </head>
 <body>
@@ -955,6 +993,13 @@
   </div>
 </main>
 <div class="wrap">
+  <!-- CONTINUE -->
+  <section class="continue" aria-labelledby="continue-title">
+    <h2 id="continue-title">Continue?</h2>
+    <p>If your team has gameplay work that needs doing, tell me about it.</p>
+    <div class="continue-go"><a class="btn btn--primary" href="mailto:charonitakis.giorgos@gmail.com?subject=Game%20project&amp;body=Engine%3A%20%0D%0ATeam%20size%3A%20%0D%0AGameplay%20problem%3A%20">Yes, email me</a><a class="btn btn--plain" href="#top">Back to the start</a></div>
+  </section>
+
   <footer id="contact" class="reveal">
     <div class="foot-row">
       <span>Georgios Charonitakis — Senior Gameplay Developer &amp; Technical Designer</span>
@@ -1007,6 +1052,12 @@
 
 <script src="reel.js"></script>
 <script>
+  // the menu marks the section being read
+  (() => {
+    const links = [...document.querySelectorAll('.nav-links a[href^="#"]')], spots = links.map(a => document.querySelector(a.hash));
+    const mark = () => { let at = -1; spots.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) at = i; }); if (document.querySelector('.continue').getBoundingClientRect().top < innerHeight * 0.4) at = -1; links.forEach((a, i) => { if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+    addEventListener('scroll', mark, { passive: true }); mark();
+  })();
   // the floating sound button stays away while the first screen is showing
   new IntersectionObserver(([e]) => document.body.classList.toggle('on-lead', e.isIntersecting)).observe(document.querySelector('.lead'));
 </script>
