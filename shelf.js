@@ -17,13 +17,17 @@
   details.classList.add('tabs');
   const plate = section.querySelector('.shelf-name'); plate.hidden = false;   // phones: names the chosen game under the boxes
 
+  // a refresh starts again with the first project; only a link that is opened or shared leads to a certain one
+  const arrival = performance.getEntriesByType('navigation')[0], clean = () => history.replaceState(null, '', location.pathname + location.search);
   let current = -1;
   const linked = () => ids.indexOf(location.hash.slice(1));   // the project named in the address, or -1
+
+  if (arrival && arrival.type === 'reload' && linked() >= 0) { clean(); history.scrollRestoration = 'auto'; }
 
   function select(i) {
     if (i === current) return;
     const old = panels[current], refocus = old && old.contains(document.activeElement);
-    if (old) old.querySelectorAll('.video-frame iframe').forEach(f => f.replaceWith(f.facade));   // stops the trailer
+    if (old) old.querySelectorAll('.video-frame iframe, .video-frame video').forEach(f => f.replaceWith(f.facade));   // stops the trailer
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
     panels.forEach((p, k) => { p.classList.toggle('on', k === i); });
     current = i;
@@ -45,7 +49,8 @@
   function open(i, behavior) {
     address(i); select(i); reveal(behavior); tabs[i].focus({ preventScroll: true });
   }
-  window.showProject = i => { address(i, true); select(i); };   // hero.js, when a 3D model is chosen
+  window.showProject = i => { if (section.querySelector('.viewing')) address(i, true); select(i); };   // hero.js, when a 3D model is chosen
+  window.projectClosed = () => { if (linked() >= 0) { clean(); ownScroll(); } };
   window.projectShown = () => current;
 
   tabs.forEach((tab, i) => tab.addEventListener('click', () => { address(i); select(i); }));

@@ -130,7 +130,7 @@
   // empty slots fill the case: all of it on wide screens so it keeps its size, just the last row on phones
   const blanks = [], narrow = matchMedia('(max-width:860px)');
   function pack() {
-    const n = slots.filter(s => !s.hidden).length, want = narrow.matches ? (3 - n % 3) % 3 : Math.ceil(slots.length / 6) * 6 - n;
+    const n = slots.filter(s => !s.hidden).length, want = inv.classList.contains('mini') ? 0 : narrow.matches ? (3 - n % 3) % 3 : Math.ceil(slots.length / 6) * 6 - n;
     while (blanks.length < want) { const b = make('div', 'inv-pane slot'); blanks.push(b); grid.append(b); }
     blanks.forEach((b, i) => { b.hidden = i >= want; });
   }
@@ -162,7 +162,17 @@
     if (i < 0 || !e.key.startsWith('Arrow')) return;
     e.preventDefault(); if (to) { to.focus(); choose(to); if (window.sfx) window.sfx('move'); }
   });
-  table.replaceWith(inv);
+  // folded at first: only the main skills; the button opens and closes the full case
+  const MAIN = ['Unity', 'Unreal Engine', 'Combat & AI logic', 'Progression & economy', 'UI frameworks', 'Gameplay tools'], more = make('button', 'key inv-more');
+  more.type = 'button';
+  function fold(on) {
+    inv.classList.toggle('mini', on); more.setAttribute('aria-expanded', !on); more.textContent = on ? `Show all ${slots.length} skills` : 'Show fewer';
+    if (!on) { tabs.firstChild.click(); return; }
+    slots.forEach(s => { s.hidden = !MAIN.includes(s.info.name); });
+    pack(); if (chosen && chosen.hidden) choose(slots.find(s => !s.hidden));
+  }
+  more.addEventListener('click', () => { const on = !inv.classList.contains('mini'); fold(on); if (on) document.querySelector('#skills').scrollIntoView({ block: 'start' }); });
+  table.replaceWith(inv, more); fold(true);
   choose(slots.find(s => s.info.name === 'Combat & AI logic') || slots[0]);
 
   // the examined item turns while it is on screen

@@ -702,6 +702,22 @@
 
   .talk.done .talk-next{ box-shadow:none; }
   #scene, .talk-face canvas, .inv-look canvas, .slot canvas, .npc{ image-rendering:auto; } /* ps2 scene */
+  .video-frame video{ display:block; width:100%; height:100%; object-fit:contain; background:#000; }
+  /* folded inventory: experience, the main skills and where they were used */
+  .inv.mini{ grid-template:auto auto / 250px minmax(0,1fr); } .mini .inv-main{ grid-area:1 / 2 / 2 / 3; } .mini .inv-look, .mini .inv-tabs, .mini .inv-text span{ display:none; }
+  .mini .inv-vital{ display:flex; flex-direction:column; justify-content:space-between; }
+  .mini .inv-text{ grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; padding:11px 16px; } .mini .inv-text h3, .mini .inv-text p{ margin:0; } .mini .inv-text a{ display:inline-block; margin-left:14px; padding:2px 0; }
+  .inv-more{ margin-top:16px; }
+  @media (max-width:860px){ .inv.mini{ grid-template:none / minmax(0,1fr); } .mini .inv-main{ grid-area:auto; } .mini .ecg{ height:34px; } .mini .inv-text{ position:static; min-height:104px; align-content:flex-start; padding:12px; } .mini .inv-text a{ margin:0 14px 0 0; } }
+  /* one panel style everywhere: blue glass with a thin steel edge */
+  .inv{ --slot:#0E1320; --edge:#39445E; background:linear-gradient(#263044, #141924); border:2px solid #56627E; box-shadow:none; } .inv-pane, .inv-look{ border-color:var(--edge); }
+  .slot:hover{ background:#1B2438; } div.slot{ background:#0B0F19; }
+  .brief{ gap:2px; padding:2px; background:#56627E; box-shadow:none; } .brief > *{ background:linear-gradient(#263044, #141924); } .brief .brief-view{ background:#0B0F19; }
+  .brief-goals li::before{ top:9px; width:11px; height:11px; border:0; background:var(--accent); box-shadow:inset 2px 2px 0 #FFF0A0, inset -2px -2px 0 #A38717; }
+  .reel{ background:#0E1320; border:2px solid #56627E; box-shadow:0 18px 34px rgba(0,0,0,.5); } .reel-bar button:not(.key){ border-top-color:#39445E; background:linear-gradient(#222B3E, #151B28); }
+  .reel-bar button:not(.key):hover, .reel-bar button[aria-current="true"]:not(.key){ background:linear-gradient(#34425F, #1E273A); } .reel-bar button[aria-current="true"]:not(.key){ border-top-color:var(--accent); }
+  .shelf{ background:linear-gradient(#1D2434, #121620); border-top:2px solid #56627E; box-shadow:none; }
+  @media (max-width:640px){ .proof li + li{ border-left:2px solid #56627E; } }
 </style>
 </head>
 <body>
@@ -830,7 +846,7 @@
       <div class="inlay">
         <h3 class="sheet-title">Expansion Beyond</h3>
         <div class="video-frame">
-          <button type="button" class="yt-facade" data-id="U0Aj2vPXBTs" data-title="Expansion Beyond trailer" aria-label="Play Expansion Beyond trailer"><img src="https://i.ytimg.com/vi/U0Aj2vPXBTs/hqdefault.jpg" srcset="https://i.ytimg.com/vi/U0Aj2vPXBTs/mqdefault.jpg 320w, https://i.ytimg.com/vi/U0Aj2vPXBTs/hqdefault.jpg 480w, https://i.ytimg.com/vi/U0Aj2vPXBTs/sddefault.jpg 640w, https://i.ytimg.com/vi/U0Aj2vPXBTs/maxresdefault.jpg 1280w" sizes="(max-width:640px) calc(100vw - 90px), 520px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
+          <button type="button" class="yt-facade" data-id="U0Aj2vPXBTs" data-title="Expansion Beyond trailer" aria-label="Play Expansion Beyond trailer"><img src="expansion-trailer.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
         </div>
         <div class="blurb">
           <p class="sheet-desc">Live sci-fi survival game on iOS with ongoing content updates; built from the first prototype as the only Unity developer in a 5–10 person team.</p>
@@ -867,7 +883,7 @@
       <div class="inlay">
         <h3 class="sheet-title">MERCS INC</h3>
         <div class="video-frame">
-          <button type="button" class="yt-facade" data-id="d28b-Rh8AxA" data-title="MERCS INC trailer" aria-label="Play MERCS INC trailer"><img src="https://i.ytimg.com/vi/d28b-Rh8AxA/hqdefault.jpg" srcset="https://i.ytimg.com/vi/d28b-Rh8AxA/mqdefault.jpg 320w, https://i.ytimg.com/vi/d28b-Rh8AxA/hqdefault.jpg 480w, https://i.ytimg.com/vi/d28b-Rh8AxA/sddefault.jpg 640w, https://i.ytimg.com/vi/d28b-Rh8AxA/maxresdefault.jpg 1280w" sizes="(max-width:640px) calc(100vw - 90px), 520px" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
+          <button type="button" class="yt-facade" data-id="d28b-Rh8AxA" data-title="MERCS INC trailer" aria-label="Play MERCS INC trailer"><img src="mercs-trailer.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
         </div>
         <div class="blurb">
           <p class="sheet-desc">Tactical squad-based RTS blending tower defense and RPG elements. Credited developer on the official Steam page.</p>
@@ -937,7 +953,9 @@
       <span class="inlay-spine" aria-hidden="true">DispoZone: Waste Wars</span>
       <div class="inlay">
         <h3 class="sheet-title">DispoZone: Waste Wars</h3>
-        <a class="still" href="dispozone-1.jpg"><img src="dispozone-1.jpg" alt="DispoZone gameplay: the player's tank battling enemies on an orange desert planet" width="800" height="450" loading="lazy" decoding="async"></a>
+        <div class="video-frame">
+          <button type="button" class="yt-facade" data-src="dispozone-trailer.mp4" data-title="DispoZone: Waste Wars trailer" aria-label="Play DispoZone: Waste Wars trailer"><img src="dispozone-trailer.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
+        </div>
         <div class="blurb">
           <p class="sheet-desc">Top-down vehicle combat on alien planets: command a disposal squad, claim the dump sites and crush the competition.</p>
           <ul class="sheet-notes">
@@ -947,7 +965,8 @@
             <li>Built the in-game economy, with level-design and VFX/SFX integration support</li>
           </ul>
         </div>
-        <div class="stills stills--two">
+        <div class="stills">
+          <a class="still" href="dispozone-1.jpg"><img src="dispozone-1.jpg" alt="DispoZone gameplay: the player's tank battling enemies on an orange desert planet" width="800" height="450" loading="lazy" decoding="async"></a>
           <a class="still" href="dispozone-2.jpg"><img src="dispozone-2.jpg" alt="DispoZone gameplay: fighting over a dump site on a red planet" width="800" height="450" loading="lazy" decoding="async"></a>
           <a class="still" href="dispozone-3.jpg"><img src="dispozone-3.jpg" alt="DispoZone gameplay: a large green explosion on a blue planet" width="800" height="450" loading="lazy" decoding="async"></a>
         </div>
@@ -1070,11 +1089,7 @@
       </div>
       <div>
         <h3>How to start</h3>
-        <p>Email me the engine, the team size and the gameplay problem. I'll tell you honestly whether I'm the right fit.</p>
-      </div>
-      <div class="brief-go">
-        <a class="btn btn--primary" href="mailto:charonitakis.giorgos@gmail.com?subject=Game%20project&amp;body=Engine%3A%20%0D%0ATeam%20size%3A%20%0D%0AGameplay%20problem%3A%20">Email me</a>
-        <p>Opens an email with those three questions ready to fill in.</p>
+        <p><a href="mailto:charonitakis.giorgos@gmail.com?subject=Game%20project&amp;body=Engine%3A%20%0D%0ATeam%20size%3A%20%0D%0AGameplay%20problem%3A%20">Email me</a> the engine, the team size and the gameplay problem. I'll tell you honestly whether I'm the right fit.</p>
       </div>
     </div>
   </section>
@@ -1082,7 +1097,7 @@
   <!-- SKILLS -->
   <section id="skills">
     <div class="divider reveal"><span class="tick"></span><span class="rule"></span><h2 class="label">Skills</h2><span class="rule"></span><span class="tick"></span></div>
-    <div class="spectable reveal">
+    <div class="spectable">
       <div class="spec-row">
         <div class="spec-key">Engines</div>
         <div class="spec-val"><span class="chip">Unity</span><span class="chip">Unreal Engine</span></div>
@@ -1162,11 +1177,14 @@
   // Trailer facades: load the (privacy-enhanced) player only when asked for.
   document.querySelectorAll('.yt-facade').forEach(btn=>{
     btn.addEventListener('click', ()=>{
-      const f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.id + '?autoplay=1';
-      f.title = btn.dataset.title;
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      f.allowFullscreen = true;
+      const own = btn.dataset.src, f = document.createElement(own ? 'video' : 'iframe');
+      if (own) { f.controls = f.autoplay = f.playsInline = true; f.src = own; f.setAttribute('aria-label', btn.dataset.title); }
+      else {
+        f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.id + '?autoplay=1';
+        f.title = btn.dataset.title;
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+      }
       f.facade = btn;   // shelf.js puts it back when another project is selected
       btn.replaceWith(f);
       f.focus();
@@ -1192,9 +1210,9 @@
     let opened = 0, before = -1;
     const show = (on, still) => {
       const y = frame.getBoundingClientRect().top - document.querySelector('header.nav').offsetHeight;
-      if (!on) box.querySelectorAll('.video-frame iframe').forEach(f => f.replaceWith(f.facade));
+      if (!on) box.querySelectorAll('.video-frame iframe, .video-frame video').forEach(f => f.replaceWith(f.facade));
       box.hidden = !on; scene.inert = on; frame.classList.toggle('viewing', on);
-      if (on) opened = performance.now();
+      if (on) opened = performance.now(); else if (!still) window.projectClosed();
       if (!still && (y < 0 || y > innerHeight * 0.3)) scrollBy({ top: y - 10, behavior: 'instant' });
     };
     bar.innerHTML = '<p></p><div class="pick-name"><b></b></div>';
