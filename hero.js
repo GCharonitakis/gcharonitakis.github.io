@@ -1,6 +1,6 @@
-/* PS1/PS2-style project browser. Plain WebGL, no library.
-   The era's look comes from: a low-resolution buffer, vertices snapped to whole pixels,
-   textures without perspective correction, and 15-bit colour with ordered dithering. */
+/* PS2-style project browser. Plain WebGL, no library.
+   The era's look comes from: rounded, bevelled shapes, smooth lighting with highlights and rim light,
+   filtered textures, simple fake reflections on metal, and coloured mist. */
 (() => {
   const hero = document.querySelector('.hero'), canvas = document.getElementById('scene');
   const stage = document.getElementById('stage'), hud = document.getElementById('hud');
@@ -34,19 +34,22 @@
   let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, visible = true, raf = 0, last = 0, time = 0;
   let draw = () => {};
 
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'low-power' });
   if (!gl) { stage.hidden = true; return; }   // the boxes still work without the 3D
 
-  const LP = window.lowpoly, mesh = LP.mesh;
+  const LP = window.lowpoly, mesh = paint => LP.mesh(paint, true);
 
   // Expansion Beyond: the Explorer, with his floating companion orb
-  const explorer = mesh({ '#5E6588': 'cloth', '#474C6C': 'cloth', '#F0AC9A': 'skin', '#D58B7B': 'skin', '#4A4C66': 'rock', '#3C3E56': 'rock', '#3A3B52': 'rock', '#2C2D42': 'rock' }), SUIT = '#5E6588', SHADE = '#474C6C', FACE = '#F0AC9A', LINE = '#6B3F3C';
+  const explorer = mesh({ '#5E6588': 'cloth', '#3B4060': 'cloth', '#262A3E': 'cloth', '#8A93B4': 'metal', '#F0AC9A': 'skin', '#D58B7B': 'skin', '#4A4C66': 'rock', '#3C3E56': 'rock', '#3A3B52': 'rock', '#2C2D42': 'rock' }), SUIT = '#5E6588', SHADE = '#3B4060', FACE = '#F0AC9A', LINE = '#6B3F3C';
   [-1, 1].forEach(s => explorer
     .box(0.16, 0.1, 0.34, SHADE, { t: [s * 0.15, -0.89, 0.06] })
     .limb([s * 0.15, -0.86, 0], [s * 0.14, -0.48, 0.03], 0.12, 0.17, SUIT).limb([s * 0.14, -0.48, 0.03], [s * 0.1, -0.06, 0], 0.17, 0.21, SUIT)
     .limb([s * 0.28, 0.45, 0], [s * 0.43, 0.13, -0.04], 0.16, 0.12, SUIT).limb([s * 0.43, 0.13, -0.04], [s * 0.41, -0.16, 0.1], 0.13, 0.1, SHADE)
     .box(0.13, 0.15, 0.14, SHADE, { t: [s * 0.41, -0.21, 0.12] })
     .box(0.1, 0.025, 0.03, LINE, { rz: s * 0.12, t: [s * 0.075, 0.93, 0.232] }));
+  [-1, 1].forEach(s => explorer.limb([s * 0.147, -0.84, 0.01], [s * 0.142, -0.58, 0.025], 0.165, 0.185, '#262A3E').limb([s * 0.425, 0.0, 0.02], [s * 0.41, -0.15, 0.095], 0.135, 0.118, '#262A3E')
+    .box(0.1, 0.11, 0.05, '#8A93B4', { rx: 0.05, t: [s * 0.142, -0.45, 0.115] }));
+  explorer.limb([0, -0.115, 0], [0, -0.075, 0], 0.4, 0.4, '#262A3E', 0.64).box(0.1, 0.06, 0.04, '#8A93B4', { t: [0, -0.095, 0.145] }).box(0.13, 0.1, 0.05, '#8A93B4', { t: [0, 0.36, 0.145] }).box(0.05, 0.04, 0.03, '#2FD6C8!', { t: [0, 0.36, 0.172] });
   explorer.limb([0, -0.14, 0], [0, 0.12, 0], 0.36, 0.33, SHADE, 0.6).limb([0, 0.12, 0], [0, 0.44, 0], 0.33, 0.6, SUIT, 0.48).limb([0, 0.44, 0], [0, 0.56, 0], 0.6, 0.18, SUIT, 0.48)
     .limb([0, 0.5, 0], [0, 0.66, 0], 0.17, 0.17, SHADE)
     .lathe([[0.1, 0.61], [0.19, 0.7], [0.235, 0.88], [0.2, 1.06], [0.11, 1.15], [0, 1.17]], 10, SUIT)
@@ -140,13 +143,15 @@
   const CORE = SPINE.map((p, i) => [p[0] * 0.45 + EDGE[i][0] * 0.55, p[1] * 0.45 + EDGE[i][1] * 0.55]);
   croc.strip(SPINE, CORE, 0.34, 0.09, '#2A2E38').strip(CORE, EDGE, 0.34, 0.05, '#EEF3FA');
 
-  const pedestal = mesh().box(1.15, 0.16, 1.15, '#C9CCC8', { t: [0, -0.08, 0] }).box(0.95, 5, 0.95, '#7F868B', { t: [0, -2.6, 0] })
-    .lathe([[0, 0.015], [0.36, 0.015]], 8, '#7C8083').lathe([[0.36, 0.015], [0.52, 0.01]], 8, '#A3A6A5');   // blob shadow
-  const pillars = mesh();
+  const pedestal = mesh().box(1.15, 0.16, 1.15, '#C9CCC8', { t: [0, -0.08, 0] });
+  for (let i = 0; i < 6; i++) pedestal.box(0.95, 0.9, 0.95, i % 2 ? '#7F868B' : '#868D92', { t: [0, -0.61 - i * 0.9, 0] });
+  for (let i = 0; i < 9; i++) { const v = Math.round(92 + 109 * (i / 8) ** 1.4).toString(16); pedestal.lathe([[i * 0.06, 0.016 - i * 0.001], [(i + 1) * 0.06, 0.015 - i * 0.001]], 8, '#' + v + v + v); }   // soft shadow under the model
+  const pillars = LP.mesh();
   let seed = 9; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   for (let z = -4.6; z > -15; z -= 1.5) for (let x = -15; x <= 15; x += 1.5) {
     const top = -3.6 + rnd() * rnd() * 5.2, w = 0.7 + rnd() * 0.35;
-    pillars.box(w, 8, w, rnd() > 0.8 ? '#9AA2A6' : '#80888E', { t: [x + rnd() * 0.4, top - 4, z] });
+    const tone = rnd() > 0.8 ? '#9AA2A6' : '#80888E', off = x + rnd() * 0.4;
+    for (let i = 0; i < 6; i++) pillars.box(w, 1.3, w, tone, { t: [off, top - 0.65 - i * 1.3, z] });
   }
 
   /* ---------- shaders ---------- */
@@ -161,35 +166,37 @@
       vec3 c = mix(vec3(.72, .74, .71), vec3(.36, .39, .42), smoothstep(0., .75, d));
       return mix(c * uMood, vec3(.075, .08, .095), smoothstep(.55, 1.45, d));
     }
-    vec4 show(vec3 c){ return vec4(floor(clamp(c, 0., 1.) * 31. + bayer(gl_FragCoord.xy)) / 31., 1.); }`;
+    vec4 show(vec3 c){ return vec4(clamp(c, 0., 1.) + (bayer(gl_FragCoord.xy) - .5) / 160., 1.); }`;
   const program = (v, f) => LP.program(gl, v, f);
   const back = program('attribute vec3 aPos; void main(){ gl_Position = vec4(aPos.xy, .9999, 1.); }', COMMON + 'void main(){ gl_FragColor = show(mist(gl_FragCoord.xy)); }');
   const solid = program(`precision highp float;
     attribute vec3 aPos, aNormal, aColor; attribute vec2 aUv;
     uniform vec3 uPos, uCam; uniform vec2 uTurn, uPitch, uRes; uniform float uScale, uGlow; uniform vec4 uFit;
-    varying vec3 vColor; varying vec3 vUv; varying float vDepth;
+    varying vec3 vColor, vNormal, vPos; varying vec2 vUv; varying float vDepth;
     vec3 turn(vec3 p){ return vec3(p.x * uTurn.x + p.z * uTurn.y, p.y, p.z * uTurn.x - p.x * uTurn.y); }
     void main(){
-      vec3 p = turn(aPos * uScale) + uPos - uCam, n = turn(aNormal);
+      vec3 p = turn(aPos * uScale) + uPos - uCam;
+      vPos = p; vNormal = turn(aNormal); vColor = aColor * (1. + uGlow * .12); vUv = aUv;
       p.yz = vec2(p.y * uPitch.x - p.z * uPitch.y, p.y * uPitch.y + p.z * uPitch.x);
       float w = -p.z;
       vec2 s = p.xy * uFit.xy / w + uFit.zw;
-      s = floor(s * uRes * .5 + .5) / (uRes * .5);              // snap to whole pixels: the PS1 wobble
       gl_Position = vec4(s * w, (1.0513 * w - 2.0513), w);      // near 1, far 40
-      float key = max(dot(n, normalize(vec3(-.55, .75, .6))), 0.), fill = max(dot(n, normalize(vec3(.8, .1, .3))), 0.);
-      vColor = aColor * (vec3(.36, .38, .44) + vec3(.80, .77, .68) * key + vec3(.14, .17, .24) * fill) * (1. + uGlow * .18);
-      vUv = vec3(aUv * w, w);                                   // cancels perspective correction: warped textures
       vDepth = w;
-    }`, COMMON + `
+    }`, COMMON + LP.LIT + `
     uniform sampler2D uTex; uniform float uFog;
-    varying vec3 vColor; varying vec3 vUv; varying float vDepth;
+    varying vec3 vColor, vNormal, vPos; varying vec2 vUv; varying float vDepth;
     void main(){
-      vec3 c = vColor * (.74 + .42 * texture2D(uTex, vUv.xy / vUv.z).r);
+      vec3 c = lit(vColor, texture2D(uTex, vUv).r, vUv, normalize(vNormal), normalize(-vPos), uMood);
       gl_FragColor = show(mix(c, mist(gl_FragCoord.xy), smoothstep(5.5, 17., vDepth) * uFog));
     }`);
 
+  // additive halos around anything that glows
+  const halo = program(`attribute vec3 aPos; uniform vec4 uAt; uniform vec2 uSize; varying vec2 vP; void main(){ vP = aPos.xy; gl_Position = vec4(uAt.xy + aPos.xy * uSize, uAt.z, 1.); }`,
+    `precision mediump float; varying vec2 vP; uniform vec3 uTint; void main(){ float d = max(0., 1. - length(vP)); gl_FragColor = vec4(uTint * (d * d * .75 + pow(d, 6.) * .5), 1.); }`);
+  const HALOS = [[[0.62, 0.98, 0.1, 0.62, [0.12, 0.5, 0.5]]], [[-0.54, 1.18, 0.1, 0.72, [0.2, 0.5, 0.1]]], [[-0.8, -0.84, 0.5, 0.55, [0.06, 0.16, 0.42]], [0.8, -0.84, 0.5, 0.55, [0.42, 0.1, 0.06]]],
+    [[-0.5, -0.2, 0, 0.6, [0.04, 0.26, 0.05]], [0.5, -0.2, 0, 0.6, [0.04, 0.26, 0.05]], [0, -0.1, 0, 0.6, [0.04, 0.24, 0.05]]], []];
   const upload = data => LP.upload(gl, data), render = m => LP.render(gl, m);
-  const RAW = [explorer, merc, cards, tank, croc].map(m => ({ data: LP.finish(m.data) })), normal = RAW.map(m => upload(m.data));
+  const RAW = [explorer, merc, cards, tank, croc].map(m => ({ data: LP.finish(m.data, true) })), normal = RAW.map(m => upload(m.data));
   // big-head mode: the same models with everything in the 'head' region scaled up from the neck
   const HEADS = [
     [(x, y, z) => y > 0.6 && Math.abs(x) < 0.3 && z > -0.3, [0, 0.6, 0]], [(x, y) => y > 0.33 && Math.abs(x) < 0.3, [0, 0.33, 0]], null,
@@ -204,7 +211,7 @@
   const stand = upload(pedestal.data), field = upload(pillars.data);
   const screen = upload([[-1, -1], [3, -1], [-1, 3]].flatMap(([x, y]) => [x, y, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
 
-  LP.texture(gl);
+  LP.fineTexture(gl);
   gl.enable(gl.DEPTH_TEST);
 
   /* ---------- layout and drawing ---------- */
@@ -214,7 +221,7 @@
   let W = 0, H = 0, scale = 3, box = { x: 0, y: 0, h: 1 };
   function resize() {
     const a = hero.getBoundingClientRect(), s = stage.getBoundingClientRect();
-    scale = 2; W = Math.ceil(a.width / scale); H = Math.ceil(a.height / scale);
+    scale = 1 / Math.min(2, Math.max(1, devicePixelRatio || 1)); W = Math.ceil(a.width / scale); H = Math.ceil(a.height / scale);
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; canvas.style.width = W * scale + 'px'; canvas.style.height = H * scale + 'px'; }
     box = { x: (s.left - a.left + s.width / 2) / scale, y: (s.top - a.top + s.height / 2) / scale, h: Math.min(s.height, s.width * 0.86) / scale };
     draw();
@@ -239,6 +246,7 @@
       gl.uniform3fv(u.uPos, pos); gl.uniform2f(u.uTurn, Math.cos(angle), Math.sin(angle)); gl.uniform1f(u.uScale, size); gl.uniform1f(u.uGlow, glow); gl.uniform1f(u.uFog, fog); render(m);
     };
     put(field, [0, -sunk * 7, 0], 0, 1, 0, 1);
+    const lights = [];
     spots = models.map((m, i) => {
       const a = (i - cur) * STEP, front = Math.max(0, 1 - Math.abs(((i - cur) % COUNT + COUNT * 1.5) % COUNT - COUNT / 2)), x = Math.sin(a) * RING, z = Math.cos(a) * RING;
       const late = (1 - ease(clamp01(boot * 1.6 - 0.35 - i * 0.05))) * 6;   // stands rise one after another
@@ -247,10 +255,18 @@
       // waiting models spin; the chosen one turns to face you and sways
       const spin = (time * 0.55 + i * 0.9) % (Math.PI * 2) - Math.PI;
       const angle = spin * (1 - front) + (FACING[i] + Math.sin(time * 0.7) * 0.6 + kick * kick * 6.3) * front;
-      put(m, [x, y - (1 - front) * 0.3 - late, z], angle, size, front, 0.9);
+      put(m, [x, y - (1 - front) * 0.3 - late, z], angle, size, front, 0.9); lights.push([i, [x, y - (1 - front) * 0.3 - late, z], angle, size, 0.45 + front * 0.55]);
       const dy = y - cam[1], dz = z - cam[2], c = Math.cos(PITCH), s = Math.sin(PITCH), w = -(dy * s + dz * c);
       return { i, w, x: ((x - camX) * fx / w + ox + 1) / 2 * W, y: (1 - ((dy * c - dz * s) * fy / w + oy)) / 2 * H, r: size * FOCAL * box.h / w / 2 };
     });
+    gl.useProgram(halo.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
+    lights.forEach(([i, pos, angle, size, strength]) => HALOS[i].forEach(([hx, hy, hz, r, tint]) => {
+      const ca = Math.cos(angle), sa = Math.sin(angle), dx = (hx * ca + hz * sa) * size + pos[0] - cam[0], dy = hy * size + pos[1] - cam[1], dz = (hz * ca - hx * sa) * size + pos[2] - cam[2];
+      const c = Math.cos(PITCH), s = Math.sin(PITCH), w = -(dy * s + dz * c), near = w - 0.3;
+      gl.uniform4f(halo.u.uAt, dx * fx / w + ox, (dy * c - dz * s) * fy / w + oy, 1.0513 - 2.0513 / near, 1);
+      gl.uniform2f(halo.u.uSize, r * size * fx / w, r * size * fy / w); gl.uniform3fv(halo.u.uTint, tint.map(v => v * strength)); render(screen);
+    }));
+    gl.disable(gl.BLEND); gl.depthMask(true);
   };
 
   function frame(now) {
@@ -261,7 +277,8 @@
     kick = Math.max(0, kick - dt * 1.1); look += (pointer - look) * Math.min(1, dt * 3);
     boot = Math.min(1, boot + dt / 2.1);
     camX = Math.sin(time * 0.23) * 0.25 + look * 0.45;
-    draw(); raf = requestAnimationFrame(frame);
+    if (!hero.inert) draw();                    // a project is open in front of the scene
+    raf = requestAnimationFrame(frame);
   }
   function sync() {
     cancelAnimationFrame(raf);

@@ -19,7 +19,7 @@ const whileVisible = (el, frame) => {           // calls frame(seconds) only whi
   const name = make('h3'), text = make('p', 'talk-text'), said = make('span'), rest = make('span', 'unsaid'), bar = make('div', 'talk-bar'), picks = make('div', 'talk-picks');
   text.append(said, rest); text.setAttribute('aria-hidden', 'true');
   const spoken = make('p', 'talk-spoken'); spoken.setAttribute('aria-live', 'polite');   // screen readers get the whole quote once, not letter by letter
-  const portrait = make('canvas'); portrait.width = portrait.height = 112; portrait.setAttribute('aria-hidden', 'true');
+  const portrait = make('canvas'); portrait.width = portrait.height = 392; portrait.setAttribute('aria-hidden', 'true');
   if (window.paintModel) face.append(portrait); else face.hidden = true;
 
   let at = 0, shown = 0, time = 0;
@@ -87,6 +87,7 @@ const whileVisible = (el, frame) => {           // calls frame(seconds) only whi
 /* ---------- the speakers next to the three quotes at the top of the feedback ---------- */
 (() => {
   const faces = [...document.querySelectorAll('.npc')]; let time = 0;
+  faces.forEach(f => { f.width = f.height = 168; });
   if (!window.paintModel) { faces.forEach(f => { f.hidden = true; }); return; }
   const draw = () => faces.forEach((f, i) => window.paintModel(f.dataset.npc, f, Math.sin(time * 0.8 + i * 1.3) * 0.35 + 0.25));
   draw(); if (!calm) whileVisible(document.querySelector('.trust'), dt => { time += dt; draw(); });

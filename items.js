@@ -8,7 +8,7 @@
   const FRONT = Math.PI / 2;                                  // turns a disc to face the viewer
   const PAINT = { '#C9CCC8': 'metal', '#8E949B': 'metal', '#4A4F58': 'metal', '#2E3138': 'metal', '#D9B23C': 'metal', '#B8902A': 'metal', '#6B4324': 'wood', '#A8743C': 'wood', '#5E9A42': 'rock', '#7A5B3C': 'rock' };
   const kit = () => {
-    const paint = { ...PAINT }, m = LP.mesh(paint);
+    const paint = { ...PAINT }, m = LP.mesh(paint, true);
     m.paint = more => Object.assign(paint, more);
     m.disc = (r, h, seg, color, at) => m.lathe([[0, -h / 2], [r, -h / 2], [r, h / 2], [0, h / 2]], seg, color, at);
     m.hoop = (r, w, h, seg, color, at) => m.lathe([[r - w, -h / 2], [r, -h / 2], [r, h / 2], [r - w, h / 2], [r - w, -h / 2]], seg, color, at);
@@ -64,37 +64,32 @@
   });
 
   /* ---------- one hidden canvas renders every item ---------- */
-  const SIZE = 112, THUMB = 72;
+  const SIZE = 448, THUMB = 144;
   const source = document.createElement('canvas'); source.width = source.height = SIZE;
-  const gl = source.getContext('webgl', { antialias: false, alpha: true });
+  const gl = source.getContext('webgl', { antialias: true, alpha: true });
   let paint = null;
   if (gl) {
-    LP.texture(gl); gl.enable(gl.DEPTH_TEST);
+    LP.fineTexture(gl); gl.enable(gl.DEPTH_TEST);
     const { p, u } = LP.program(gl, `precision highp float;
       attribute vec3 aPos, aNormal, aColor; attribute vec2 aUv;
-      uniform vec4 uFit; uniform vec2 uTurn, uPitch; uniform float uRes;
-      varying vec3 vColor; varying vec2 vUv;
+      uniform vec4 uFit; uniform vec2 uTurn, uPitch;
+      varying vec3 vColor, vNormal; varying vec2 vUv;
       vec3 turn(vec3 p){
         p = vec3(p.x * uTurn.x + p.z * uTurn.y, p.y, p.z * uTurn.x - p.x * uTurn.y);
         return vec3(p.x, p.y * uPitch.x - p.z * uPitch.y, p.y * uPitch.y + p.z * uPitch.x);
       }
       void main(){
-        vec3 p = turn((aPos - uFit.xyz) * uFit.w), n = turn(aNormal);
-        gl_Position = vec4(floor(p.xy * uRes * .5 + .5) / (uRes * .5), -p.z * .5, 1.);
-        vColor = aColor * (vec3(.34, .36, .42) + vec3(.92, .88, .78) * max(dot(n, normalize(vec3(-.5, .75, .7))), 0.) + vec3(.16, .2, .28) * max(dot(n, normalize(vec3(.9, .1, .3))), 0.));
-        vUv = aUv;
-      }`, `precision highp float;
-      uniform sampler2D uTex; varying vec3 vColor; varying vec2 vUv;
-      float b2(vec2 a){ a = floor(a); return fract(a.x / 2. + a.y * a.y * .75); }
-      void main(){
-        vec3 c = vColor * (.74 + .42 * texture2D(uTex, vUv).r);
-        gl_FragColor = vec4(floor(clamp(c, 0., 1.) * 31. + b2(.5 * gl_FragCoord.xy) * .25 + b2(gl_FragCoord.xy)) / 31., 1.);
-      }`);
+        vec3 p = turn((aPos - uFit.xyz) * uFit.w);
+        gl_Position = vec4(p.xy, -p.z * .5, 1.);
+        vColor = aColor; vNormal = turn(aNormal); vUv = aUv;
+      }`, `precision highp float;` + LP.LIT + `
+      uniform sampler2D uTex; varying vec3 vColor, vNormal; varying vec2 vUv;
+      void main(){ gl_FragColor = vec4(clamp(lit(vColor, texture2D(uTex, vUv).r, vUv, normalize(vNormal), vec3(0., 0., 1.), vec3(.75, .85, 1.)), 0., 1.), 1.); }`);
     gl.useProgram(p);
     const cache = {};
     const model = name => cache[name] || (cache[name] = (() => {
       const m = kit(); ITEMS[name][0](m);
-      const d = LP.finish(m.data), lo = [9, 9, 9], hi = [-9, -9, -9];
+      const d = LP.finish(m.data, true), lo = [9, 9, 9], hi = [-9, -9, -9];
       for (let i = 0; i < d.length; i += 11) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], d[i + k]); hi[k] = Math.max(hi[k], d[i + k]); }
       const mid = lo.map((v, k) => (v + hi[k]) / 2);
       let r = 0; for (let i = 0; i < d.length; i += 11) r = Math.max(r, Math.hypot(d[i] - mid[0], d[i + 1] - mid[1], d[i + 2] - mid[2]));
@@ -103,7 +98,7 @@
     paint = (name, canvas, angle) => {
       const size = canvas.width, m = model(name), pitch = ITEMS[name][3], g = canvas.getContext('2d');
       gl.viewport(0, 0, size, size); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniform4fv(u.uFit, m.fit); gl.uniform2f(u.uTurn, Math.cos(angle), Math.sin(angle)); gl.uniform2f(u.uPitch, Math.cos(pitch), Math.sin(pitch)); gl.uniform1f(u.uRes, size);
+      gl.uniform4fv(u.uFit, m.fit); gl.uniform2f(u.uTurn, Math.cos(angle), Math.sin(angle)); gl.uniform2f(u.uPitch, Math.cos(pitch), Math.sin(pitch));
       LP.render(gl, m.buffer);
       g.clearRect(0, 0, size, size); g.drawImage(source, 0, SIZE - size, size, size, 0, 0, size, size);
     };
