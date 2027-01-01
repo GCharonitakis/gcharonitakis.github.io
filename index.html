@@ -30,18 +30,26 @@
   "knowsAbout": ["Unity", "Unreal Engine", "Gameplay development"]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://gcharonitakis.github.io/",
+  "primaryImageOfPage": "https://gcharonitakis.github.io/expansion-cover.jpg"
+}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Georgios Charonitakis — Senior Gameplay Developer &amp; Technical Designer">
 <meta property="og:description" content="Senior Gameplay Developer &amp; Technical Designer | Unity &amp; Unreal. Combat and AI, progression and economy, level design and balance, controls, tools and UI across live, Early Access and upcoming titles on PC and mobile.">
 <meta property="og:url" content="https://gcharonitakis.github.io/">
-<meta property="og:image" content="https://gcharonitakis.github.io/share-image.png">
+<meta property="og:image" content="https://gcharonitakis.github.io/share-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Georgios Charonitakis — Senior Gameplay Developer &amp; Technical Designer · Unity &amp; Unreal">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Georgios Charonitakis — Senior Gameplay Developer &amp; Technical Designer">
 <meta name="twitter:description" content="Senior Gameplay Developer &amp; Technical Designer | Unity &amp; Unreal. Combat and AI, progression and economy, level design and balance, controls, tools and UI across live, Early Access and upcoming titles on PC and mobile.">
-<meta name="twitter:image" content="https://gcharonitakis.github.io/share-image.png">
+<meta name="twitter:image" content="https://gcharonitakis.github.io/share-image.png?v=2">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -722,6 +730,12 @@
   @media (max-width:860px){ .console:not(.viewing) .pick{ grid-template-columns:minmax(0,1fr) auto; align-items:center; } .console:not(.viewing) .pick-name{ grid-column:1 / -1; } .console:not(.viewing) .pick p{ padding-left:10px; text-align:left; } .pick > .btn{ justify-self:end; padding:10px 18px; font-size:16px; } }
   .shut{ height:46px; padding:0 20px; font-size:18.5px; } .shut::before{ width:17px; height:17px; margin-right:10px; } .casebox .sheet-desc{ padding-right:138px; }
   @media (max-width:860px){ .casebox{ padding-top:66px; } .casebox .sheet-desc{ padding-right:0; } }
+  /* phones: larger boxes on a shelf that swipes sideways, and a Close button in scale with the screen */
+  @media (max-width:860px){ .shut{ height:36px; padding:0 14px; font-size:15.5px; } .shut::before{ width:13px; height:13px; margin-right:7px; } .shut::after{ content:""; position:absolute; inset:-6px; } .casebox{ padding-top:56px; } }
+  @media (max-width:640px){
+    .console .shelf{ justify-content:flex-start; padding-inline:8px; overflow:auto hidden; scroll-snap-type:x proximity; scrollbar-width:none; } .console .shelf::-webkit-scrollbar{ display:none; }
+    .case, .case:first-child{ flex:0 0 37vw; scroll-snap-align:center; } .case .cover{ max-width:none; } .case-in, .case:first-child .case-in{ padding:16px 0 14px; }
+  }
   #expansion-beyond .yt-facade img{ object-position:24% 50%; } @media (max-width:640px){ .yt-play{ width:60px; height:60px; } }
   .section-note a{ text-decoration:underline; text-underline-offset:3px; }
 </style>
@@ -1230,6 +1244,7 @@
       const i = now(); if (i < 0) return;
       const css = getComputedStyle(sheets[i]); bar.querySelector('b').textContent = names[i]; bar.querySelector('p').textContent = facts[i]; about.textContent = sheets[i].about;
       bar.style.setProperty('--pop', css.getPropertyValue('--pop')); box.style.setProperty('--tint', css.getPropertyValue('--tint'));
+      shelf.scrollTo({ left: tabs[i].offsetLeft - (shelf.clientWidth - tabs[i].offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });   // phones: keeps the chosen box in view
     };
     new MutationObserver(sync).observe(shelf, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] }); sync();
     // a click on the box that is already open puts it back; the pause keeps a double click from doing both
